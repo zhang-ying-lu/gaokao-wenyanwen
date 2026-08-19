@@ -1,0 +1,25 @@
+{
+  "name": "高考文言文复习",
+  "short_name": "文言文",
+  "description": "高考文言文复习助手：高频课文、实词虚词、特殊句式、词类活用、古诗词背诵，每篇20题自测",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141414",
+  "theme_color": "#e0b84c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png?v=20260819a",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512x512.png?v=20260819a",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
