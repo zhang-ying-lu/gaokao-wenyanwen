@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>备战高考 · 文言文板块</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1f242e; --card:#1b2029;
+    --text:#e6e9ef; --sub:#9aa3b2; --border:#2a313d;
+    --accent:#e0b84c; --accent2:#4cc4a0; --danger:#e06c75; --info:#5aa9e6;--shici:#67b8ff;--keyc:#ffd24d;
+  }
+  body.light{
+    --bg:#f4f6fb; --panel:#ffffff; --panel2:#eef1f7; --card:#ffffff;
+    --text:#1b2230; --sub:#5a6678; --border:#dfe4ec;
+    --accent:#c79716; --accent2:#1f9e7a; --danger:#d1454f; --info:#2f7fd1;--shici:#1664c0;--keyc:#c98a00;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:var(--panel);
+    border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{font-size:19px;font-weight:800;letter-spacing:.5px}
+  header h1 .em{color:var(--accent)}
+  header .tip{color:var(--sub);font-size:12.5px}
+  .spacer{flex:1}
+  .theme-btn{cursor:pointer;background:var(--panel2);border:1px solid var(--border);
+    color:var(--text);border-radius:10px;padding:7px 13px;font-size:13px;font-family:inherit}
+  nav{position:sticky;top:56px;z-index:19;background:var(--panel);
+    border-bottom:1px solid var(--border);display:flex;gap:6px;padding:8px 14px;overflow-x:auto}
+  nav button{flex:0 0 auto;cursor:pointer;background:transparent;border:none;color:var(--sub);
+    font-family:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:9px;transition:.15s}
+  nav button:hover{background:var(--panel2);color:var(--text)}
+  nav button.active{background:var(--accent);color:#1a1408}
+  main{max-width:1080px;margin:0 auto;padding:22px 18px 80px}
+  section{display:none;animation:fade .25s ease}
+  section.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .lead{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--accent);
+    border-radius:12px;padding:16px 18px;margin-bottom:20px;font-size:14.5px;color:var(--sub)}
+  .lead b{color:var(--text)}
+  .lead .goal{margin-top:8px;color:var(--accent2);font-weight:600}
+  h2.sec{font-size:20px;margin:6px 0 16px;display:flex;align-items:center;gap:10px}
+  h2.sec .num{background:var(--accent);color:#1a1408;width:30px;height:30px;border-radius:8px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+  /* 实词/虚词 卡片 */
+  .toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+  .toolbar input{background:var(--panel2);border:1px solid var(--border);color:var(--text);
+    border-radius:10px;padding:9px 12px;font-family:inherit;font-size:14px;outline:none;min-width:200px}
+  .toolbar .cnt{color:var(--sub);font-size:13px;margin-left:auto}
+  .chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .chip{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--sub);
+    border-radius:20px;padding:6px 14px;font-size:13px;font-family:inherit;font-weight:600;transition:.15s}
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  .chip.active{background:var(--accent);color:#1a1408;border-color:var(--accent)}
+  .wcard .zhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .wcard .lyr{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .wcard .lyr.l1{background:rgba(76,175,80,.20);color:#7cc47f}
+  .wcard .lyr.l2{background:rgba(33,150,243,.20);color:#6cb6ff}
+  .wcard .lyr.l3{background:rgba(255,152,0,.20);color:#ffb74d}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px}
+  .wcard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;
+    transition:.15s;cursor:default}
+  .wcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .wcard .zi{font-size:30px;font-weight:800;color:var(--accent);margin-bottom:6px}
+  .wcard .yi{font-size:14px;margin:4px 0}
+  .wcard .yi .tag{display:inline-block;background:var(--panel2);color:var(--info);
+    border-radius:6px;padding:1px 7px;font-size:12px;margin-right:6px;font-weight:700}
+  .wcard .ex{margin-top:10px;border-top:1px dashed var(--border);padding-top:9px;font-size:13.5px}
+  .wcard .ex .wen{color:var(--text);font-weight:600}
+  .wcard .ex .no{color:var(--sub);font-size:12.5px;margin-top:2px}
+  .speak{cursor:pointer;border:none;background:var(--panel2);color:var(--info);border-radius:8px;
+    padding:2px 9px;font-size:12px;margin-top:6px;font-family:inherit}
+  /* 分类标题 */
+  .cat-title{font-size:16px;font-weight:800;color:var(--accent2);margin:22px 0 12px;
+    padding-left:10px;border-left:4px solid var(--accent2)}
+  /* 句式 / 活用 块 */
+  .block{background:var(--card);border:1px solid var(--border);border-radius:14px;
+    padding:18px;margin-bottom:16px}
+  .block h3{font-size:17px;margin-bottom:6px;color:var(--accent)}
+  .block .formula{background:var(--panel2);border-radius:9px;padding:9px 12px;font-size:14px;
+    margin:9px 0;color:var(--text);font-weight:600}
+  .block .row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--border);flex-wrap:wrap}
+  .block .row:last-child{border-bottom:none}
+  .block .row .lbl{color:var(--info);font-weight:700;font-size:13px;flex:0 0 auto;min-width:74px}
+  .block .row .wen{font-weight:700;font-size:15px}
+  .block .row .mod{color:var(--sub);font-size:13px}
+  .badge{display:inline-block;background:var(--accent);color:#1a1408;border-radius:6px;
+    padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}
+  /* 高频课文库 */
+  .kewen-lib{margin:4px 0 24px}
+  .kw-lib-title{font-size:16px;font-weight:800;color:var(--accent2);margin:18px 0 12px;
+    padding-left:10px;border-left:4px solid var(--accent2)}
+  .kw{border:1px solid var(--border);border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden}
+  .kw>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;gap:10px;
+    font-size:16px;font-weight:700;color:var(--text);user-select:none}
+  .kw>summary::-webkit-details-marker{display:none}
+  .kw>summary:hover{background:var(--panel2)}
+  .kw .kw-author{color:var(--sub);font-weight:500;font-size:14px}
+  .kw .kw-flag{margin-left:auto;font-size:12px;font-weight:600;color:var(--info);
+    background:var(--panel2);border-radius:20px;padding:3px 11px}
+  .kw[open]>summary{border-bottom:1px solid var(--border)}
+  .kw-box{padding:4px 18px 18px}
+  .kw-orig h4,.kw-trans h4{font-size:13px;color:var(--accent);margin:16px 0 6px;font-weight:700;letter-spacing:2px}
+  .kw-orig p{font-size:15.5px;line-height:2;color:var(--text);margin:0 0 2px;text-align:justify}
+  .kw-trans p{font-size:14px;line-height:1.9;color:var(--sub);margin:0 0 9px;text-align:justify}
+  .kw-words{padding:4px 0 2px;margin-top:4px}
+  .kw-words-title{font-size:13px;color:var(--accent);margin:16px 0 8px;font-weight:700;letter-spacing:1px}
+  .wtable{width:100%;border-collapse:collapse;font-size:13.5px;border-radius:10px;overflow:hidden;
+    background:var(--panel2);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .wtable th,.wtable td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+  .wtable th{background:var(--panel);color:var(--accent);font-weight:700;white-space:nowrap}
+  .wtable td:first-child{font-weight:700;color:var(--text);text-align:center;font-size:16px;width:48px}
+  .wtable td.note{width:46%;color:var(--sub)}
+  .wtable tr:nth-child(even) td{background:var(--panel)}
+  /* 真题 */
+  .exam{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+  .exam h3{font-size:17px;color:var(--accent);margin-bottom:10px}
+  .exam .passage{background:var(--panel2);border-radius:10px;padding:14px;font-size:15px;
+    line-height:2;margin-bottom:14px}
+  .exam .q{margin:12px 0;padding:10px 12px;background:var(--panel);border-radius:9px;border:1px solid var(--border)}
+  .exam .q .qt{font-weight:700;margin-bottom:6px}
+  .exam .q .opts{font-size:14px;color:var(--sub);padding-left:4px}
+  .exam .q .opts div{padding:2px 0}
+  .showans{cursor:pointer;background:var(--accent2);color:#06231b;border:none;border-radius:8px;
+    padding:5px 12px;font-size:13px;font-weight:700;font-family:inherit;margin-top:8px}
+  .ans{display:none;margin-top:8px;padding:10px 12px;background:var(--panel2);border-radius:9px;
+    font-size:14px;color:var(--text);border-left:3px solid var(--accent2)}
+  .ans.show{display:block}
+  .ans b{color:var(--accent)}
+  footer{text-align:center;color:var(--sub);font-size:12px;padding:20px}
+  .pill{display:inline-block;background:var(--panel2);border:1px solid var(--border);color:var(--sub);
+    border-radius:20px;padding:3px 11px;font-size:12px;margin:3px 4px}
+  .sub-tabs{display:flex;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
+  .sub-tab{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--sub);padding:9px 20px;border-radius:999px;font-weight:700;font-size:14px}
+  .sub-tab:hover{border-color:var(--accent);color:var(--text)}
+  .sub-tab.active{background:var(--accent);color:#1a1408;border-color:var(--accent)}
+  .sec-block{margin-top:26px}
+  .sec-title{font-size:17px;font-weight:800;color:var(--text);margin-bottom:12px;padding-left:10px;border-left:4px solid var(--accent)}
+  .tiku{margin-top:18px;padding-top:16px;border-top:2px solid var(--accent)}
+  .tiku-title{font-weight:800;font-size:15px;margin-bottom:12px;color:var(--accent)}
+  .tq{margin-bottom:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+  .tq-qt{font-size:14.5px;line-height:1.7;margin-bottom:8px}
+  .tq-no{font-weight:800;color:var(--accent);margin-right:4px}
+  .tq-opts{display:flex;flex-direction:column;gap:6px}
+  .tq-opt{text-align:left;padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:13.5px;line-height:1.6;font-family:inherit}
+  .tq-opt:hover:not(:disabled){border-color:var(--accent)}
+  .tq-opt:disabled{cursor:default;opacity:.75}
+  .tq-key{font-weight:800;color:var(--info);margin-right:6px}
+  .tq-opt.right{border-color:var(--accent2);background:rgba(76,196,160,.16);color:var(--accent2)}
+  .tq-opt.wrong{border-color:var(--danger);background:rgba(224,108,117,.16);color:var(--danger)}
+  .tq-opt-ex{margin-top:4px;font-size:12.5px;line-height:1.6;padding:5px 9px;border-radius:6px;display:none}
+  .tq-opt-ex.show{display:block}
+  .tq-opt-ex.good{color:var(--accent2);background:rgba(76,196,160,.10)}
+  .tq-opt-ex:not(.good){color:var(--danger);background:rgba(224,108,117,.10)}
+  .tq-note{margin-top:8px;font-size:13px;color:var(--sub);background:var(--panel2);border-radius:8px;padding:8px 10px;line-height:1.7;display:none}
+  .tq-note.show{display:block}
+  .tku-score{margin-top:8px;font-size:13.5px;color:var(--sub);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .tku-reset{border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:inherit}
+  .tku-reset:hover{border-color:var(--accent)}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}header h1{font-size:16px}}
+  /* 高频课文 交互式 */
+  .kw-toolbar{display:flex;gap:8px;margin:6px 0 14px;flex-wrap:wrap}
+  .kw-toolbar button{cursor:pointer;background:var(--panel2);border:1px solid var(--border);color:var(--sub);
+    border-radius:9px;padding:6px 12px;font-size:13px;font-family:inherit;font-weight:600;transition:.15s}
+  .kw-toolbar button:hover{border-color:var(--accent);color:var(--text)}
+  .sent{display:block;padding:7px 12px;margin:3px 0;border-radius:9px;border-left:3px solid transparent;
+    line-height:2;cursor:pointer;transition:.12s;color:var(--text);text-align:justify}
+  .sent:hover{background:var(--panel2)}
+  .sent.open{background:var(--panel2);border-left-color:var(--accent)}
+  .sent .ar{color:var(--sub);font-size:11px;margin-left:8px;opacity:.6}
+  .shici-hl{color:var(--shici);font-weight:800;cursor:help}
+  .kwkey{color:var(--keyc);font-weight:800;cursor:help;border-bottom:1px dotted currentColor}
+  #kwTip{position:fixed;z-index:50;max-width:280px;background:var(--card);color:var(--text);
+    border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13.5px;line-height:1.7;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;pointer-events:none}
+  #kwTip b{color:var(--keyc)}
+  #kwTip.show{display:block;animation:fade .15s ease}
+  .ssent{display:none;padding:8px 14px 8px 18px;margin:0 0 6px 3px;border-left:3px solid var(--accent2);
+    background:var(--panel);border-radius:0 9px 9px 0;color:var(--sub);font-size:14.5px;line-height:1.95;text-align:justify}
+  .ssent.show{display:block;animation:fade .2s ease}
+  .ssent b{color:var(--text)}
+  /* 词类活用核心清单 */
+  .hyqd{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:14px;transition:.15s}
+  .hyqd:hover{border-color:var(--accent)}
+  .hyqd-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .hyqd-head .cat{background:var(--accent2);color:#06231b}
+  .hyqd-type{font-size:17px;font-weight:800;color:var(--text)}
+  .hyqd-def,.hyqd-trans{font-size:14px;color:var(--sub);margin:5px 0;line-height:1.8}
+  .hyqd-judge{font-size:14px;color:var(--text);margin:6px 0;line-height:1.8;background:var(--panel2);border-left:3px solid var(--shici);padding:9px 12px;border-radius:0 9px 9px 0}
+  .hyqd-judge b{color:var(--shici);font-weight:700;margin-right:2px}
+  .hyqd-def b,.hyqd-trans b{color:var(--info);font-weight:700;margin-right:2px}
+  .hyqd-ex{margin-top:10px;border-top:1px dashed var(--border);padding-top:10px}
+  .hyqd-row{display:flex;gap:10px;align-items:baseline;padding:6px 86px 6px 4px;position:relative;border-bottom:1px dashed var(--border);flex-wrap:wrap;cursor:pointer;transition:background .15s}
+  .hyqd-row:hover{background:var(--hover)}
+  .hyqd-row .hm,.hyqd-row .ht{display:none}
+  .hyqd-row.open .hm{display:inline}
+  .hyqd-row.open .ht{display:block}
+  .hyqd-row .hm::before{content:"　—　";color:var(--sub)}
+  .hyqd-row::after{content:"释义 ▸";position:absolute;right:8px;top:9px;font-size:12px;color:var(--accent);font-weight:700;opacity:.7;pointer-events:none}
+  .hyqd-row.open::after{content:"收起 ▾"}
+  .hyqd-row:last-child{border-bottom:none}
+  .hyqd-row .hx{color:var(--accent);font-weight:800;flex:0 0 auto;min-width:60px;font-size:14px}
+  .hyqd-row .hw{color:var(--text);font-weight:600;font-size:15px}
+  .hyqd-row .hm{color:var(--sub);font-size:13px}
+  .hyqd-row .ht{flex:1 0 100%;color:var(--sub);font-size:13px;padding:3px 4px 2px 2px;line-height:1.7;border-top:1px dotted var(--border);margin-top:3px}
+  .hyqd-note{background:var(--panel2);border-radius:10px;padding:12px 14px;font-size:14.5px;line-height:1.95;color:var(--text);border-left:3px solid var(--accent)}
+  .hyqd-special{border-color:var(--accent)}
+  .hyqd-special .hyqd-type{color:var(--accent)}
+  .gushi-list{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  .gushi-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px;transition:border-color .15s}
+  .gushi-card:hover{border-color:var(--accent)}
+  .gushi-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .gushi-title{font-size:17px;font-weight:800;color:var(--text)}
+  .gushi-meta{font-size:13px;color:var(--sub)}
+  .gushi-row{display:flex;gap:10px;align-items:baseline;padding:6px 86px 6px 4px;position:relative;border-bottom:1px dashed var(--border);flex-wrap:wrap;cursor:pointer;transition:background .15s}
+  .gushi-row:last-child{border-bottom:none}
+  .gushi-row:hover{background:var(--hover)}
+  .gushi-row .gw{color:var(--text);font-weight:600;font-size:15.5px;transition:filter .2s}
+  .gushi-row .gy{display:none;flex:1 0 100%;color:var(--sub);font-size:13.5px;line-height:1.7;padding:4px 2px 2px;border-top:1px dotted var(--border);margin-top:3px}
+  .gushi-row.open .gy{display:block}
+  .gushi-row::after{content:"释义 ▸";position:absolute;right:8px;top:9px;font-size:12px;color:var(--accent);font-weight:700;opacity:.7;pointer-events:none}
+  .gushi-row.open::after{content:"收起 ▾"}
+  .gushi.recite .gushi-row:not(.open) .gw{filter:blur(5px);user-select:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>备战高考 · <span class="em">文言文</span> 攻克板</h1>
+  <span class="tip">实词 · 虚词 · 句式 · 活用，一块块啃下来</span>
+  <span class="spacer"></span>
+  <button class="theme-btn" id="themeBtn">🌙 暗色</button>
+</header>
+
+<nav id="nav">
+  <button data-tab="exam" class="active">① 高频课文</button>
+  <button data-tab="shici">② 实词 · 虚词</button>
+  <button data-tab="jushi">③ 特殊句式</button>
+  <button data-tab="hyqd">④ 活用核心清单</button>
+  <button data-tab="gushi">⑤ 古诗词背诵</button>
+</nav>
+
+<main>
+  <!-- ========== 板块一 真题 ========== -->
+  <section id="exam" class="active">
+    <div class="lead">
+      <b>板块一 · 高频课文（经典篇目训练）</b>——下面几段高频课文，配文言文阅读常考题型：词语解释、句式判断、句子翻译、内容理解。
+      原文中<b>蓝色字</b>为重点实词；<b>点击任意一句原文</b>，即可展开该句释义。下面的实词/虚词/句式/活用，都对应后面②③④板块。做完点「显示答案」自测。
+      <div class="goal">🎯 目标：把零散的知识点，套进真实句子里用一遍。</div>
+    </div>
+
+<div class="kewen-lib">
+  <div class="kw-lib-title">📚 高频课文精读（点句显释义 · 蓝字为实词）</div>
+  <div class="kw-toolbar">
+    <button onclick="toggleAllKwen(true)">📖 全部显示释义</button>
+    <button onclick="toggleAllKwen(false)">🙈 全部隐藏释义</button>
+  </div>
+  <div id="kewenLib"></div>
+</div><div class="exam">
+      <h3>训练一 ·《鸿门宴》节选</h3>
+      <div class="passage">
+        沛公<strong>军</strong>霸上，未得与项羽相见。沛公左司马曹无伤使人言于项羽曰：「沛公欲<strong>王</strong>关中，使子婴为相，珍宝尽有之。」项羽大怒，曰：「旦日<strong>飨</strong>士卒，为击破沛公军！」……沛公曰：「君为我呼入，吾得<strong>兄</strong>事之。」张良出，<strong>要</strong>项伯。……项王即日因留沛公与饮。
+      </div>
+      <div class="q">
+        <div class="qt">1. 下列加点词解释不正确的一项是（　）</div>
+        <div class="opts">
+          <div>A. 沛公<strong>军</strong>霸上 —— 军：驻军（名词作动词）</div>
+          <div>B. 沛公欲<strong>王</strong>关中 —— 王：称王（wàng）</div>
+          <div>C. 吾得<strong>兄</strong>事之 —— 兄：哥哥（名词，无活用）</div>
+          <div>D. 张良出，<strong>要</strong>项伯 —— 要：通「邀」，邀请</div>
+        </div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans"><b>C 不正确。</b>「兄」是名词作状语，意为「像对待兄长一样」，不是普通名词。其余：军=驻军✓，王=称王✓，要=通邀✓。本题综合考了<b>词类活用</b>与<b>通假字</b>。</div>
+      </div>
+      <div class="q">
+        <div class="qt">2. 翻译：沛公欲王关中，使子婴为相，珍宝尽有之。</div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans">沛公想要<b>在关中称王</b>，让子婴做丞相，（秦国的）珍宝全都被他占有了。<br>要点：「王关中」是<b>省略句</b>「王（于）关中」+<b>名词作动词</b>；「有之」的「之」是<b>代词</b>，代珍宝。</div>
+      </div>
+    </div>
+
+    <div class="exam">
+      <h3>训练二 ·《劝学》节选</h3>
+      <div class="passage">
+        青，取之<strong>于</strong>蓝，<strong>而</strong>青<strong>于</strong>蓝；冰，水为之，<strong>而</strong>寒于水。木直中绳，𫐓<strong>以</strong>为轮，其曲中规。<strong>虽</strong>有槁暴，不复挺者，𫐓使之然也。故木受绳则直，金就砺<strong>则</strong>利。君子博学<strong>而</strong>日参省乎己，则知明<strong>而</strong>行无过矣。假舟楫者，非能<strong>水</strong>也，而绝江河。
+      </div>
+      <div class="q">
+        <div class="qt">3. 文中「而」字用法与其他三项不同的一项是（　）</div>
+        <div class="opts">
+          <div>A. 青，取之于蓝，<strong>而</strong>青于蓝</div>
+          <div>B. 冰，水为之，<strong>而</strong>寒于水</div>
+          <div>C. 君子博学<strong>而</strong>日参省乎己</div>
+          <div>D. 非能水也，<strong>而</strong>绝江河</div>
+        </div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans"><b>C 不同。</b>C 的「而」表<b>递进/并列</b>（并且、而且）；A、B、D 的「而」都表<b>转折</b>（却）。本题考<b>虚词「而」的功能分类</b>。</div>
+      </div>
+      <div class="q">
+        <div class="qt">4. 「非能水也」中「水」是什么词类活用？</div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans">名词作动词，「水」= <b>游水、游泳</b>。整句：并不是能游泳（却）能横渡江河。靠上下文判断：前面是能愿动词「能」，后面没有宾语，所以「水」临时变成了动词。</div>
+      </div>
+    </div>
+
+    <div class="exam">
+      <h3>训练三 ·《师说》节选</h3>
+      <div class="passage">
+        <strong>师者，所以传道受业解惑也。</strong>人非生而知之者，孰能无惑？惑而不从师，其为惑也，终不解矣。……古之圣人，其出人也远矣，犹且从师而问焉；今之众人，其下圣人也亦远矣，而耻学于师。
+      </div>
+      <div class="q">
+        <div class="qt">5. 「师者，所以传道受业解惑也」是什么句式？</div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans"><b>判断句</b>。格式「……者，……也」，译为「老师，是用来传授道理、教授学业、解答疑惑的人」。标志词：「者」「也」。</div>
+      </div>
+      <div class="q">
+        <div class="qt">6. 翻译：今之众人，其下圣人也亦远矣，而耻学于师。</div>
+        <button class="showans" onclick="this.nextElementSibling.classList.toggle('show')">显示答案</button>
+        <div class="ans">现在的普通人，他们（的才智）低于圣人也很远了，却以向老师学习为耻。<br>要点：「耻」是<b>意动用法</b>（以……为耻）；「于师」是<b>状语后置</b>（向老师）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 板块二 实词 + 虚词 ========== -->
+  <section id="shici">
+    <div class="lead">
+      <b>板块二 · 高频实词与常见虚词（读懂句子的"关键词"与"润滑剂"）</b>——实词只记 1–2 个<b>核心本义</b>，不钻复杂引申义；虚词按<b>功能分类</b>记，理解它在句里起什么"连接作用"。均配简单例句理解。
+      <div class="goal">🎯 目标：抓住实词本义、理清虚词逻辑关系，把句子读通读懂。</div>
+    </div>
+
+    <div class="sub-tabs" id="shiciSubTabs">
+      <button class="sub-tab active" data-sub="sc">📖 高频实词</button>
+      <button class="sub-tab" data-sub="xc">🔗 常见虚词</button>
+    </div>
+
+    <div class="sec-block" id="scBlock">
+      <div class="sec-title">📖 高频实词（120 个）</div>
+      <div class="toolbar">
+        <input id="shiciSearch" placeholder="🔍 搜索实字 / 义项，如：兵 / 武器 / 军队">
+        <span class="cnt" id="shiciCnt"></span>
+      </div>
+      <div class="chips" id="shiciChips">
+        <button class="chip active" data-layer="0">全部 · 120</button>
+        <button class="chip" data-layer="1">① 基础必背 · 40</button>
+        <button class="chip" data-layer="2">② 进阶提升 · 50</button>
+        <button class="chip" data-layer="3">③ 高级突破 · 30</button>
+      </div>
+      <div class="grid" id="shiciGrid"></div>
+    </div>
+
+    <div class="sec-block" id="xcBlock" style="display:none">
+      <div class="sec-title">🔗 常见虚词（18 个）</div>
+      <div class="toolbar">
+        <input id="xuciSearch" placeholder="🔍 搜索虚词，如：而 / 以 / 之">
+        <span class="cnt" id="xuciCnt"></span>
+      </div>
+      <div class="chips" id="xuciChips">
+        <button class="chip active" data-cat="all">全部 · 18</button>
+        <button class="chip" data-cat="连词">连词</button>
+        <button class="chip" data-cat="介词">介词</button>
+        <button class="chip" data-cat="助词">助词</button>
+        <button class="chip" data-cat="副词">副词</button>
+        <button class="chip" data-cat="代词">代词</button>
+        <button class="chip" data-cat="动词">动词</button>
+        <button class="chip" data-cat="兼词">兼词</button>
+        <button class="chip" data-cat="其他">其他</button>
+      </div>
+      <div id="xuciWrap"></div>
+    </div>
+  </section>
+
+  <!-- ========== 板块三 句式 ========== -->
+  <section id="jushi">
+    <div class="lead">
+      <b>板块三 · 特殊句式（调整语序的"公式"）</b>——掌握 4 种必考句式，学会把"别扭"的古文语序，还原成现代汉语的"主谓宾"。
+      <div class="goal">🎯 目标：准确翻译出完整的现代汉语句子，不漏字、不串意。</div>
+    </div>
+
+    <h2 class="sec"><span class="num">1</span>判断句</h2>
+    <div class="block">
+      <div class="formula">公式：A者，B也 ／ A，B也 ／ A者，B ／ A，B　→　译为「A 是 B」</div>
+      <div class="row"><span class="lbl">标志词</span><span class="mod">者、也、乃、必、亦、即、诚、皆、本、为、非（表否定判断）</span></div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">陈胜者，阳城人也。</span><span class="mod">→ 陈胜是阳城人。</span></div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">梁父即楚将项燕。</span><span class="mod">即 = 就是（表判断，不是"立即"）。</span></div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">城非不高也，池非不深也。</span><span class="mod">非 = 不是（否定判断）。</span></div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">此则岳阳楼之大观也。</span><span class="mod">则 = 就是。</span></div>
+    </div>
+
+    <h2 class="sec"><span class="num">2</span>被动句</h2>
+    <div class="block">
+      <div class="formula">公式：见……于…… ／ 为……所…… ／ 为…… ／ ……于……　→　译为「被……」</div>
+      <div class="row"><span class="lbl">见…于…</span><span class="wen">臣诚恐见欺于王而负赵。</span><span class="mod">我实在怕被大王欺骗而辜负赵国。</span></div>
+      <div class="row"><span class="lbl">为…所…</span><span class="wen">为仲卿母所遣。</span><span class="mod">被焦仲卿的母亲休弃。</span></div>
+      <div class="row"><span class="lbl">单用"为"</span><span class="wen">身死人手，为天下笑。</span><span class="mod">自己死在别人手里，被天下人耻笑。</span></div>
+      <div class="row"><span class="lbl">于表被动</span><span class="wen">受制于人。</span><span class="mod">被人控制。</span></div>
+    </div>
+
+    <h2 class="sec"><span class="num">3</span>倒装句</h2>
+    <div class="block">
+      <div class="cat-title">① 宾语前置</div>
+      <div class="formula">规则：否定句代词宾语前置 ／ 疑问句代词宾语前置 ／ "之""是"提宾</div>
+      <div class="row"><span class="lbl">否定句</span><span class="wen">古之人不余欺也。</span><span class="mod">不信我 → 古人不欺骗我。</span></div>
+      <div class="row"><span class="lbl">疑问句</span><span class="wen">沛公安在？</span><span class="mod">沛公在哪里？（安=哪里，前置）</span></div>
+      <div class="row"><span class="lbl">之/是提宾</span><span class="wen">句读之不知，惑之不解。</span><span class="mod">不知句读，不解疑惑。</span></div>
+      <div class="cat-title">② 状语后置（介词结构后置）</div>
+      <div class="formula">规则：动词后的"于/以"短语，还原时调到动词前</div>
+      <div class="row"><span class="lbl">于+处所</span><span class="wen">青，取之于蓝。</span><span class="mod">从蓝草中取得。</span></div>
+      <div class="row"><span class="lbl">以+工具</span><span class="wen">饰以篆文山龟鸟兽之形。</span><span class="mod">用篆文…的图形来装饰。</span></div>
+      <div class="cat-title">③ 定语后置</div>
+      <div class="formula">规则：中心词 + 之 + 定语 + 者</div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">石之铿然有声者。</span><span class="mod">铿然有声的石头。</span></div>
+      <div class="cat-title">④ 主谓倒装</div>
+      <div class="row"><span class="lbl">例句</span><span class="wen">甚矣，汝之不惠！</span><span class="mod">你不聪明太厉害了！（谓语"甚矣"前置表强调）</span></div>
+    </div>
+
+    <h2 class="sec"><span class="num">4</span>省略句</h2>
+    <div class="block">
+      <div class="formula">常省：主语 ／ 谓语 ／ 宾语 ／ 介词（于、以）</div>
+      <div class="row"><span class="lbl">省主语</span><span class="wen">永州之野产异蛇，（蛇）黑质而白章。</span><span class="mod">承前省略主语"蛇"。</span></div>
+      <div class="row"><span class="lbl">省谓语</span><span class="wen">一鼓作气，再（鼓）而衰，三（鼓）而竭。</span><span class="mod">第二次（击鼓）、第三次（击鼓）。</span></div>
+      <div class="row"><span class="lbl">省宾语</span><span class="wen">竖子不足与（之）谋。</span><span class="mod">不值得和（他）谋划。</span></div>
+      <div class="row"><span class="lbl">省介词</span><span class="wen">将军战（于）河北，臣战（于）河南。</span><span class="mod">在黄河以北 / 以南。</span></div>
+    </div>
+  </section>
+
+
+  <!-- ========== 板块四 活用核心清单 ========== -->
+  <section id="hyqd">
+    <div class="lead">
+      <b>板块四 · 词类活用核心清单（高考必考 · 可检索）</b>——按「名词 / 形容词 / 动词 / 数词」四大类梳理全部活用类型，每类附<b>定义、判断方法、翻译方法、核心例句</b>。底部附「使动 vs 意动」易混区分。
+      <div class="goal">🎯 目标：看到活用词，能立刻判断类型、翻准意思。</div>
+    </div>
+    <div class="toolbar">
+      <input id="hyqdSearch" placeholder="🔍 搜索类型 / 例句词，如：名词作动词 / 活 / 兄">
+      <span class="cnt" id="hyqdCnt"></span>
+    </div>
+    <div class="chips" id="hyqdChips">
+      <button class="chip active" data-cat="all">全部 · 12</button>
+      <button class="chip" data-cat="名词活用">名词活用</button>
+      <button class="chip" data-cat="形容词活用">形容词活用</button>
+      <button class="chip" data-cat="动词活用">动词活用</button>
+      <button class="chip" data-cat="数词活用">数词活用</button>
+      <button class="chip" data-cat="易混区分">⚖️ 使动 vs 意动</button>
+    </div>
+    <div class="hyqd-list" id="hyqdGrid"></div>
+  </section>
+
+  <!-- ========== 板块五 古诗词背诵 ========== -->
+  <section id="gushi">
+    <div class="lead">
+      <b>板块五 · 古诗词背诵（高考必背 · 点句看释义）</b>——精选 16 首高考常考古诗词，每首<b>点击任意一句</b>即可展开该句释义，帮助理解性背诵。
+      <div class="goal">�� 目标：搞懂名句的意思，背得更快更牢。开启「背诵模式」可模糊自测。</div>
+    </div>
+    <div class="toolbar">
+      <input id="gushiSearch" placeholder="🔍 搜索诗词 / 作者 / 名句，如：苏轼 / 思乡 / 千里共婵娟">
+      <span class="cnt" id="gushiCnt"></span>
+    </div>
+    <div class="kw-toolbar">
+      <button onclick="toggleAllGushi(true)">📖 全部显示释义</button>
+      <button onclick="toggleAllGushi(false)">🙈 全部隐藏释义</button>
+      <button id="gushiReciteBtn" onclick="toggleGushiRecite()">🎯 背诵模式</button>
+    </div>
+    <div class="chips" id="gushiChips">
+      <button class="chip active" data-cat="all">全部</button>
+      <button class="chip" data-cat="写景">写景</button>
+      <button class="chip" data-cat="思乡">思乡</button>
+      <button class="chip" data-cat="送别">送别</button>
+      <button class="chip" data-cat="爱国">爱国</button>
+      <button class="chip" data-cat="励志">励志</button>
+      <button class="chip" data-cat="抒情">抒情</button>
+      <button class="chip" data-cat="哲理">哲理</button>
+    </div>
+    <div class="gushi-list" id="gushiGrid"></div>
+  </section>
+
+  <footer>内容依据高考文言文常考范围整理 · 单文件离线可用 · 例句可点击 🔊 朗读</footer>
+</main>
+
+<script>
+/* ===================== 数据 ===================== */
+const HUOYONG_LIST=[
+{cat:"名词活用",type:"名词作动词",def:"名词临时获得动词的语法功能，在句中充当谓语。",trans:"根据语境灵活翻译为相应的动词。",judge:"名词处在谓语位置，或带宾语 / 补语 / 能愿动词（可、能、欲、敢等）后 → 临时当动词用。",ex:[{zi:"刃",wen:"左右欲刃相如",yi:"用刀杀",tr:"侍从们想要用刀杀蔺相如"},{zi:"军",wen:"沛公军霸上",yi:"驻军",tr:"沛公（刘邦）的军队驻扎在霸上"},{zi:"目",wen:"范增数目项王",yi:"使眼色",tr:"范增多次向项王使眼色"},{zi:"水",wen:"非能水也",yi:"游水",tr:"（君子）并不是擅长游水"},{zi:"籍",wen:"籍吏民，封府库",yi:"登记（户口）",tr:"登记官吏百姓（的户籍），封存了府库"},{zi:"衣",wen:"乃使其从者衣褐",yi:"穿（粗布衣）",tr:"就让他的随从穿上粗布衣服"},{zi:"鼓",wen:"一鼓作气",yi:"击鼓",tr:"第一次击鼓（能）振作士气"},{zi:"道",wen:"道芷阳间行",yi:"取道",tr:"取道芷阳，抄小路走"},{zi:"陈",wen:"杂然而前陈者",yi:"陈列",tr:"（各种东西）杂七杂八地摆放在前面"}]},
+{cat:"名词活用",type:"名词作状语",def:"名词放在动词前面，用来修饰动词，表示动作行为的状态、方式、工具、处所等。",trans:"常译为「像……一样」、「用……」、「在……」等。",judge:"名词位于动词前、且不充当主语（主语另有其词）→ 表动作的状态 / 方式 / 工具 / 处所，译「像…一样 / 用… / 在…」。",ex:[{zi:"犬",wen:"一狼犬坐于前",yi:"像狗一样，表状态",tr:"一只狼像狗一样坐在（屠户）前面"},{zi:"翼",wen:"常以身翼蔽沛公",yi:"像翅膀一样，表状态",tr:"（项伯）常常用身子像翅膀一样掩护沛公"},{zi:"兄",wen:"吾得兄事之",yi:"像对待兄长一样，表态度",tr:"我得用对待兄长的礼节侍奉他"},{zi:"廷",wen:"相如廷斥之",yi:"在朝廷上，表处所",tr:"蔺相如在朝廷上斥责他"},{zi:"日·月",wen:"日削月割",yi:"一天天 / 一月月，表频率",tr:"（国土）一天天削减、一月月被割让"},{zi:"夜",wen:"夜缒而出",yi:"在夜里，表时间",tr:"在夜里用绳子吊着（出城）出去"},{zi:"辇",wen:"辇来于秦",yi:"乘辇车，表工具",tr:"（妃嫔）乘着辇车来到秦国"},{zi:"面",wen:"面刺寡人之过",yi:"当面，表方式",tr:"当面指责我的过错"},{zi:"蚁",wen:"蚁聚而蚊屯",yi:"像蚂蚁一样，表状态",tr:"像蚂蚁一样聚集、像蚊子一样屯集"},{zi:"南",wen:"自西向南奔",yi:"向南，表方位",tr:"从西边向南奔逃"}]},
+{cat:"名词活用",type:"名词的使动用法",def:"名词带上宾语，表示「使宾语成为这个名词所代表的人或事物」。这是一种客观上造成的结果。",trans:"译为「使……成为……」。",judge:"名词带宾语，且意为「使宾语成为该名词所代表的人 / 事物」→ 译「使…成为…」。",ex:[{zi:"王之",wen:"先破秦入咸阳者王之",yi:"使他为王",tr:"先打败秦国进入咸阳的人，就让他做王"},{zi:"肉骨",wen:"生死而肉骨",yi:"使白骨长肉",tr:"（让死者）死而复生、使白骨长肉"},{zi:"侯",wen:"裂地而侯之",yi:"使…为侯",tr:"割让土地封他为侯"},{zi:"帝",wen:"帝秦",yi:"使秦称帝",tr:"使秦国称帝"}]},
+{cat:"名词活用",type:"名词的意动用法",def:"名词带上宾语，表示主语主观上把宾语「看成」或「当作」这个名词所代表的人或事物。这是主观看法，事实未必如此。",trans:"译为「把……当作……」或「以……为……」。",judge:"名词带宾语，且主语主观「把宾语当作该名词」→ 译「把…当作… / 以…为…」。",ex:[{zi:"宾客其父",wen:"稍稍宾客其父",yi:"把他的父亲当作宾客来对待",tr:"（渐渐地）把他的父亲当作宾客来款待"},{zi:"粪土",wen:"粪土当年万户侯",yi:"把……当作粪土",tr:"把当年的万户侯看作粪土"},{zi:"侣·友",wen:"侣鱼虾而友麋鹿",yi:"把……当作伴侣/朋友",tr:"把鱼虾当作伴侣、把麋鹿当作朋友"},{zi:"师之",wen:"吾从而师之",yi:"把他当作老师",tr:"我跟从（他）并把（他）当作老师"},{zi:"鄙远",wen:"越国以鄙远",yi:"把远方的郑国当作边邑",tr:"越过别国把远方的郑国当作自己的边邑"},{zi:"鱼肉",wen:"鱼肉百姓",yi:"以百姓为鱼肉",tr:"把百姓当作鱼和肉（任意欺凌）"},{zi:"鼎铛玉石",wen:"鼎铛玉石，金块珠砾",yi:"把鼎当铛、玉当石",tr:"把宝鼎看作铁锅、美玉看作石头，黄金看作土块、珍珠看作沙砾"}]},
+{cat:"形容词活用",type:"形容词作名词",def:"形容词充当主语或宾语，指代具有该性质的人或事物。",trans:"译为「……的人」或「……的事物」。",judge:"形容词处在主语 / 宾语位置（本该是名词的位子）→ 指代具有该性质的人或事物，译「…的人 / …的事物」。",ex:[{zi:"美·难",wen:"四美具，二难并",yi:"美：美好的事物；难：难得的人",tr:"四种美好的事物都具备，两种难得的人才聚合"},{zi:"坚·锐",wen:"将军身被坚执锐",yi:"坚：坚固的铠甲；锐：锐利的武器",tr:"将军身上穿着坚固的铠甲、拿着锐利的武器"},{zi:"小·大",wen:"小学而大遗",yi:"小的方面（句读）/ 大的方面（惑）",tr:"小的方面（句读）学习，大的方面（疑惑）却放弃了"},{zi:"贤",wen:"尊贤而重士",yi:"贤能的人",tr:"尊重贤能的人、看重士人"},{zi:"少·长",wen:"少长咸集",yi:"年少的人 / 年长的人",tr:"年少的和年长的都聚集在一起"},{zi:"贵·贱",wen:"无贵无贱",yi:"显贵的人 / 卑贱的人",tr:"无论显贵的还是卑贱的"},{zi:"老·幼",wen:"老吾老以及人之老",yi:"老人 / 幼儿",tr:"敬爱自己的老人，进而推及别人的老人"}]},
+{cat:"形容词活用",type:"形容词作动词",def:"形容词带上宾语，表示使宾语具有某种性质或状态。",trans:"根据语境翻译为动词。",judge:"形容词带宾语，且不作定语、非使动 / 意动 → 直接译作动词。",ex:[{zi:"短",wen:"上官大夫短屈原于顷襄王",yi:"诋毁，说坏话",tr:"上官大夫在顷襄王面前诋毁屈原"},{zi:"善",wen:"善万物之得时",yi:"羡慕，喜好",tr:"羡慕万物正赶上（它们的）好时机"},{zi:"穷",wen:"穷予生之光阴以疗梅",yi:"耗尽，穷尽",tr:"用尽我一生的时光来治疗病梅"},{zi:"精",wen:"精其技",yi:"精通",tr:"精通他的技艺"}]},
+{cat:"形容词活用",type:"形容词的使动用法",def:"形容词带上宾语，表示「使宾语变得具有这个形容词的性质」。",trans:"译为「使……变得……」。",judge:"形容词带宾语，意为「使宾语变得具有该形容词的性质」→ 译「使…（变得）…」。",ex:[{zi:"荣",wen:"足以荣汝身",yi:"使你身荣耀",tr:"足够使你自身荣耀"},{zi:"绿",wen:"春风又绿江南岸",yi:"使……变绿",tr:"春风又吹绿了江南的岸边"},{zi:"富·强",wen:"富国强兵",yi:"使国家富裕 / 使军队强大",tr:"使国家富裕、使军队强大"},{zi:"正",wen:"正襟危坐",yi:"使……端正",tr:"使衣襟端正，端正地坐着"},{zi:"安",wen:"安黎民",yi:"使……安定",tr:"使百姓安定"},{zi:"弱",wen:"以弱秦国",yi:"使（秦国）削弱",tr:"来削弱秦国"}]},
+{cat:"形容词活用",type:"形容词的意动用法",def:"形容词带上宾语，表示主语主观上认为宾语具有这个形容词的性质。",trans:"译为「认为……（怎么样）」。",judge:"形容词带宾语，意为「主语认为宾语具有该性质」→ 译「认为…（怎么样）」。",ex:[{zi:"美",wen:"吾妻之美我者",yi:"认为我美",tr:"我的妻子认为我美"},{zi:"异",wen:"渔人甚异之",yi:"认为这件事很奇怪",tr:"渔人很觉得这件事奇怪"},{zi:"耻",wen:"耻学于师",yi:"以……为耻",tr:"以向老师学习为耻"},{zi:"先·后",wen:"先国家之急而后私仇",yi:"以……为先 / 以……为后",tr:"把国家的急难放在前面、把个人的私仇放在后面"},{zi:"怪",wen:"群怪聚骂之",yi:"认为……奇怪",tr:"众人都觉得他奇怪，聚在一起骂他"},{zi:"乐",wen:"乐其业",yi:"以……为乐",tr:"以他的职业为乐"},{zi:"轻·重",wen:"轻之 / 重之",yi:"认为轻（轻视）/ 认为重（看重）",tr:"轻视他 / 看重他"}]},
+{cat:"动词活用",type:"动词作名词",def:"动词充当主语或宾语，指代与这个动作相关的人或事物。",trans:"译为「……的人」或「……的事」。",judge:"动词处在主语 / 宾语位置 → 指代与该动作相关的人或事物，译「…的人 / …的事」。",ex:[{zi:"收藏·经营",wen:"燕赵之收藏，韩魏之经营",yi:"指收藏、经营的金玉珍宝",tr:"燕国赵国收藏的（宝物），韩国魏国经营的（珍宝）"},{zi:"亡",wen:"追亡逐北",yi:"逃亡的人（军队）",tr:"追逐逃亡的败兵"},{zi:"去",wen:"去来江口守空船",yi:"离去的人",tr:"（丈夫）离去后，我在江口守着空船"},{zi:"泣",wen:"泣下沾襟",yi:"眼泪",tr:"眼泪流下来沾湿了衣襟"},{zi:"歌",wen:"歌以赠之",yi:"歌辞，诗歌",tr:"作歌来赠给他"},{zi:"盟",wen:"诸侯之盟",yi:"盟约",tr:"诸侯之间的盟约"}]},
+{cat:"动词活用",type:"动词的使动用法",def:"动词（多是不及物动词）带上宾语，表示「使宾语发出这个动作」。",trans:"译为「使……（发出某种动作）」。",judge:"不及物动词带宾语，意为「使宾语发出该动作」→ 译「使…（发出某种动作）」。",ex:[{zi:"斗",wen:"外连衡而斗诸侯",yi:"使诸侯争斗",tr:"（秦国）对外实行连横，使诸侯互相争斗"},{zi:"活",wen:"项伯杀人，臣活之",yi:"使他活下来",tr:"项伯杀了人，我使他活了下来"},{zi:"走",wen:"可烧而走也",yi:"使……逃跑",tr:"可以用火攻使他们逃跑"},{zi:"亡",wen:"亡其国",yi:"使……灭亡",tr:"使他的国家灭亡"},{zi:"泣",wen:"泣孤舟之嫠妇",yi:"使寡妇落泪",tr:"使孤舟上的寡妇落泪"},{zi:"闻",wen:"闻寡人之耳者",yi:"使……听到",tr:"使我的耳朵听到（传到我耳朵里的）"},{zi:"退",wen:"退秦师",yi:"使秦军撤退",tr:"使秦国的军队撤退"},{zi:"惊",wen:"惊风雨而泣鬼神",yi:"使……震惊",tr:"使风雨震惊、使鬼神落泪"}]},
+{cat:"数词活用",type:"数词的活用",def:"数词临时改变词性，用作动词、名词或形容词。",trans:"根据语境翻译。",judge:"数词临时处于谓语 / 动词 / 名词的位置，不再表数量 → 依语境译作动词 / 名词 / 形容词。",ex:[{zi:"贰",wen:"且贰于楚也",yi:"数词作动词，从属二主",tr:"并且对楚国怀有二心（从属二主）"},{zi:"一（统一）",wen:"六王毕，四海一",yi:"数词作动词，统一",tr:"六国灭亡，天下统一"},{zi:"一（专一）",wen:"用心一也",yi:"数词作形容词，专一",tr:"（这是）用心专一的缘故"},{zi:"二",wen:"二其心",yi:"数词作动词，怀有二心",tr:"对他的心怀有二心（不忠诚）"},{zi:"九",wen:"九合诸侯",yi:"数词作副词，多次",tr:"多次会合诸侯"}]},
+{cat:"易混区分",type:"使动用法 vs 意动用法",def:"关键区别点：使动是客观事实，意动是主观看法。",trans:"",ex:[],note:"使动用法强调「使他（宾语）怎么样」——如「项伯杀人，臣活之」译为「我使他活了下来」，是客观发生的结果。意动用法强调「认为他（宾语）怎么样」或「把他（宾语）当作什么」——如「吾妻之美我者」译为「我的妻子认为我美」，只是主观看法，我不一定真的美。"}
+];
+
+const GUSHI_DATA=[
+{title:'观沧海',author:'曹操',dyn:'东汉末',cat:'写景',lines:[
+{w:'东临碣石，以观沧海。',y:'向东登上碣石山，来眺望苍茫的大海。'},
+{w:'水何澹澹，山岛竦峙。',y:'海水多么浩荡，海中山岛高高耸立。'},
+{w:'树木丛生，百草丰茂。',y:'岛上树木葱茏丛生，百草繁盛茂密。'},
+{w:'秋风萧瑟，洪波涌起。',y:'秋风萧瑟吹来，巨大波涛汹涌而起。'},
+{w:'日月之行，若出其中；',y:'太阳月亮的运行，好像从大海中升起；'},
+{w:'星汉灿烂，若出其里。',y:'银河的辉煌灿烂，好像出自大海怀里。'},
+{w:'幸甚至哉，歌以咏志。',y:'真是庆幸之极，用这首歌来抒发心志。'}]},
+{title:'饮酒·其五',author:'陶渊明',dyn:'东晋',cat:'哲理',lines:[
+{w:'结庐在人境，而无车马喧。',y:'在喧嚣人世建屋而居，却听不到车马喧闹。'},
+{w:'问君何能尔？心远地自偏。',y:'问我怎能如此？心若超脱，所处之地自然清静偏远。'},
+{w:'采菊东篱下，悠然见南山。',y:'在东篱下采菊，不经意间悠然望见南山。'},
+{w:'山气日夕佳，飞鸟相与还。',y:'傍晚山间雾气美好，飞鸟结伴归巢。'},
+{w:'此中有真意，欲辨已忘言。',y:'这景象中有人生真意，想说清却已忘却言语。'}]},
+{title:'送杜少府之任蜀州',author:'王勃',dyn:'唐',cat:'送别',lines:[
+{w:'城阙辅三秦，风烟望五津。',y:'长安被三秦之地拱卫，遥望蜀州风烟迷蒙。'},
+{w:'与君离别意，同是宦游人。',y:'与你离别的心情相同，都是离乡做官之人。'},
+{w:'海内存知己，天涯若比邻。',y:'只要四海之内有知心朋友，远在天涯也如近邻。'},
+{w:'无为在歧路，儿女共沾巾。',y:'不要在岔路口像儿女般哭湿佩巾，豪迈些。'}]},
+{title:'登幽州台歌',author:'陈子昂',dyn:'唐',cat:'抒情',lines:[
+{w:'前不见古人，后不见来者。',y:'往前不见古代礼贤的明君，向后不见后世的圣主。'},
+{w:'念天地之悠悠，独怆然而涕下！',y:'想到天地辽阔久远，独自悲怆落泪。'}]},
+{title:'次北固山下',author:'王湾',dyn:'唐',cat:'思乡',lines:[
+{w:'客路青山外，行舟绿水前。',y:'旅人路在青山之外，小船行于碧水之前。'},
+{w:'潮平两岸阔，风正一帆悬。',y:'潮水涨平江面开阔，顺风扬起孤帆。'},
+{w:'海日生残夜，江春入旧年。',y:'残夜未退红日已升，旧年未尽江上春来。'},
+{w:'乡书何处达？归雁洛阳边。',y:'家书寄往何处？托付北归大雁带到洛阳。'}]},
+{title:'使至塞上',author:'王维',dyn:'唐',cat:'写景',lines:[
+{w:'单车欲问边，属国过居延。',y:'轻车简从出塞慰问，路过居延属国。'},
+{w:'征蓬出汉塞，归雁入胡天。',y:'像飘飞蓬草出临汉塞，如北归雁阵进入胡天。'},
+{w:'大漠孤烟直，长河落日圆。',y:'大漠中一缕烽烟笔直，黄河上落日浑圆。千古名句。'},
+{w:'萧关逢候骑，都护在燕然。',y:'到萧关遇上侦察骑兵，说都护正在燕然前线。'}]},
+{title:'行路难·其一',author:'李白',dyn:'唐',cat:'励志',lines:[
+{w:'金樽清酒斗十千，玉盘珍羞直万钱。',y:'金杯美酒价值万钱，玉盘珍馐也值万钱。'},
+{w:'停杯投箸不能食，拔剑四顾心茫然。',y:'放下酒杯筷子吃不下，拔剑环顾心中茫然。'},
+{w:'欲渡黄河冰塞川，将登太行雪满山。',y:'想渡黄河冰封河道，要登太行大雪封山。'},
+{w:'闲来垂钓碧溪上，忽复乘舟梦日边。',y:'闲时像姜太公磻溪垂钓，又梦伊尹乘船过日月旁。'},
+{w:'行路难，行路难，多歧路，今安在？',y:'行路艰难啊，岔路太多，如今身在何方？'},
+{w:'长风破浪会有时，直挂云帆济沧海。',y:'终有一日乘长风破巨浪，挂帆横渡沧海。豪情名句。'}]},
+{title:'望岳',author:'杜甫',dyn:'唐',cat:'励志',lines:[
+{w:'岱宗夫如何？齐鲁青未了。',y:'泰山究竟怎样？齐鲁大地青峰连绵不尽。'},
+{w:'造化钟神秀，阴阳割昏晓。',y:'大自然聚揽神奇秀丽，山南水北分隔昏晓。'},
+{w:'荡胸生曾云，决眦入归鸟。',y:'层云升腾涤荡胸襟，睁裂眼角目送归鸟。'},
+{w:'会当凌绝顶，一览众山小。',y:'定要登上最高峰，俯瞰群山显得渺小。壮志名句。'}]},
+{title:'春望',author:'杜甫',dyn:'唐',cat:'爱国',lines:[
+{w:'国破山河在，城春草木深。',y:'国都残破山河依旧，春日城空草木丛生。'},
+{w:'感时花溅泪，恨别鸟惊心。',y:'感伤时局见花开落泪，怅恨离别闻鸟鸣惊心。'},
+{w:'烽火连三月，家书抵万金。',y:'战火连绵三月不停，一封家信胜抵万金。'},
+{w:'白头搔更短，浑欲不胜簪。',y:'愁得白发越搔越短，简直插不住发簪。'}]},
+{title:'白雪歌送武判官归京（节选）',author:'岑参',dyn:'唐',cat:'送别',lines:[
+{w:'北风卷地白草折，胡天八月即飞雪。',y:'北风卷地吹折白草，塞外八月就飘飞雪。'},
+{w:'忽如一夜春风来，千树万树梨花开。',y:'忽然像一夜春风，千万树梨花盛开。咏雪名句。'},
+{w:'散入珠帘湿罗幕，狐裘不暖锦衾薄。',y:'雪飘进帘幕沾湿罗帐，狐裘不暖锦被也单薄。'},
+{w:'将军角弓不得控，都护铁衣冷难着。',y:'将军冻得拉不开角弓，都护铁甲冷得难披。'}]},
+{title:'钱塘湖春行',author:'白居易',dyn:'唐',cat:'写景',lines:[
+{w:'孤山寺北贾亭西，水面初平云脚低。',y:'孤山寺北贾公亭西，湖面初平云脚低垂。'},
+{w:'几处早莺争暖树，谁家新燕啄春泥。',y:'几处早莺争栖暖枝，谁家新燕啄泥筑巢。'},
+{w:'乱花渐欲迷人眼，浅草才能没马蹄。',y:'繁花渐欲迷眼，浅草刚能没过马蹄。'},
+{w:'最爱湖东行不足，绿杨阴里白沙堤。',y:'最爱湖东走不够，绿杨荫里的白沙堤。'}]},
+{title:'无题·相见时难别亦难',author:'李商隐',dyn:'唐',cat:'抒情',lines:[
+{w:'相见时难别亦难，东风无力百花残。',y:'相聚艰难别亦难舍，春风无力百花凋残。'},
+{w:'春蚕到死丝方尽，蜡炬成灰泪始干。',y:'春蚕吐丝到死方尽，蜡烛成灰泪才流干。至情名句。'},
+{w:'晓镜但愁云鬓改，夜吟应觉月光寒。',y:'清晨对镜只愁容颜改，夜吟该觉月光清寒。'},
+{w:'蓬山此去无多路，青鸟殷勤为探看。',y:'蓬莱仙山并不遥远，望青鸟殷勤代为探看。'}]},
+{title:'水调歌头·明月几时有（节选）',author:'苏轼',dyn:'宋',cat:'哲理',lines:[
+{w:'明月几时有？把酒问青天。',y:'明月何时才有？举起酒杯追问青天。'},
+{w:'不知天上宫阙，今夕是何年。',y:'不知天上宫殿，今晚又是何年。'},
+{w:'我欲乘风归去，又恐琼楼玉宇，高处不胜寒。',y:'想乘风回到天上，又怕琼楼玉宇太高经受不住清寒。'},
+{w:'人有悲欢离合，月有阴晴圆缺，此事古难全。',y:'人有聚散月也有圆缺，这种事自古难两全。'},
+{w:'但愿人长久，千里共婵娟。',y:'只愿亲人平安长寿，千里之外共赏明月。旷达名句。'}]},
+{title:'破阵子·为陈同甫赋壮词以寄之',author:'辛弃疾',dyn:'宋',cat:'爱国',lines:[
+{w:'醉里挑灯看剑，梦回吹角连营。',y:'酒醉挑灯看剑，梦回号角连响的军营。'},
+{w:'八百里分麾下炙，五十弦翻塞外声。',y:'犒赏部下牛肉，琴瑟奏出塞外军声。'},
+{w:'沙场秋点兵。',y:'秋天在沙场检阅军队。'},
+{w:'马作的卢飞快，弓如霹雳弦惊。',y:'战马像的卢般飞驰，弓弦如霹雳震响。'},
+{w:'了却君王天下事，赢得生前身后名。',y:'完成收复大业，赢得生前死后英名。'},
+{w:'可怜白发生！',y:'可叹壮志未酬，白发已生！沉痛结句。'}]},
+{title:'天净沙·秋思',author:'马致远',dyn:'元',cat:'思乡',lines:[
+{w:'枯藤老树昏鸦，',y:'枯藤、老树、黄昏的乌鸦，'},
+{w:'小桥流水人家，',y:'小桥、流水、岸边人家，'},
+{w:'古道西风瘦马。',y:'古道、西风、瘦弱的马。'},
+{w:'夕阳西下，',y:'夕阳缓缓西沉，'},
+{w:'断肠人在天涯。',y:'断肠的游子远在天涯。羁旅思乡绝唱。'}]},
+{title:'声声慢（节选）',author:'李清照',dyn:'宋',cat:'抒情',lines:[
+{w:'寻寻觅觅，冷冷清清，凄凄惨惨戚戚。',y:'若有所失地寻找，只落得冷清凄凉、悲戚。叠字开篇。'},
+{w:'乍暖还寒时候，最难将息。',y:'忽暖忽寒的时节，最难以调养休息。'},
+{w:'三杯两盏淡酒，怎敌他、晚来风急？',y:'三两杯淡酒，怎敌得住傍晚的急风？'}]}
+];
+
+const SHICI = [
+  {zi:"爱",layer:1,yi:"喜爱；吝啬",ex:["不爱珍器重宝肥饶之地（《过秦论》）——吝惜"]},
+  {zi:"安",layer:1,yi:"安定；怎么",ex:["君安与项伯有故？（《鸿门宴》）——怎么"]},
+  {zi:"被",layer:1,yi:"覆盖；遭受；同“披”",ex:["被坚执锐——同“披”，穿着"]},
+  {zi:"倍",layer:1,yi:"加倍；违背",ex:["倍道而行——加倍"]},
+  {zi:"本",layer:1,yi:"根本；本来",ex:["追本溯源——根本"]},
+  {zi:"鄙",layer:1,yi:"边远；鄙陋",ex:["肉食者鄙（《曹刿论战》）——鄙陋"]},
+  {zi:"兵",layer:1,yi:"兵器；军队",ex:["收天下之兵（《过秦论》）——兵器"]},
+  {zi:"病",layer:1,yi:"疾病；困苦",ex:["病入膏肓——重病"]},
+  {zi:"察",layer:1,yi:"观察；明察",ex:["明察秋毫——看清楚"]},
+  {zi:"朝",layer:1,yi:"早晨；朝见",ex:["朝三暮四——早晨"]},
+  {zi:"曾",layer:1,yi:"曾经；竟",ex:["曾不能毁山之一毛（《愚公移山》）——竟"]},
+  {zi:"乘",layer:1,yi:"乘坐；趁着",ex:["乘彼垝垣（《诗经·氓》）——登上"]},
+  {zi:"诚",layer:1,yi:"真诚；确实",ex:["此诚危急存亡之秋也（《出师表》）——确实"]},
+  {zi:"除",layer:1,yi:"台阶；授予官职",ex:["除臣洗马（《陈情表》）——授予官职"]},
+  {zi:"辞",layer:1,yi:"言辞；推辞",ex:["辞曰：臣之壮也（《烛之武退秦师》）——推辞"]},
+  {zi:"从",layer:1,yi:"跟随；顺从",ex:["吾从而师之（《师说》）——跟随"]},
+  {zi:"殆",layer:1,yi:"危险；大概",ex:["殆有神护者（《项脊轩志》）——大概"]},
+  {zi:"当",layer:1,yi:"应当；对着",ex:["当窗理云鬓（《木兰诗》）——对着"]},
+  {zi:"道",layer:1,yi:"道理；道路",ex:["师者，所以传道受业解惑也（《师说》）——道理"]},
+  {zi:"得",layer:1,yi:"得到；能够",ex:["虽鸡犬不得宁焉（《捕蛇者说》）——能够"]},
+  {zi:"度",layer:1,yi:"制度；揣度",ex:["度我至军中（《鸿门宴》）——揣度"]},
+  {zi:"非",layer:1,yi:"不是；不对",ex:["人非生而知之者（《师说》）——不是"]},
+  {zi:"复",layer:1,yi:"恢复；再",ex:["更若役，复若赋（《捕蛇者说》）——恢复"]},
+  {zi:"负",layer:1,yi:"背；辜负",ex:["负箧曳屣（《送东阳马生序》）——背着"]},
+  {zi:"盖",layer:1,yi:"大概；因为",ex:["盖追先帝之殊遇（《出师表》）——因为"]},
+  {zi:"故",layer:1,yi:"原来；所以",ex:["故不积跬步（《劝学》）——所以"]},
+  {zi:"固",layer:1,yi:"本来；顽固",ex:["固不如也（《鸿门宴》）——本来"]},
+  {zi:"顾",layer:1,yi:"回头看；拜访",ex:["顾野有麦场（《狼》）——回头看"]},
+  {zi:"国",layer:1,yi:"国家；国都",ex:["国破山河在（《春望》）——国家"]},
+  {zi:"过",layer:1,yi:"过错；拜访",ex:["过故人庄（《过故人庄》）——拜访"]},
+  {zi:"何",layer:1,yi:"什么；怎么",ex:["大王来何操？（《鸿门宴》）——什么"]},
+  {zi:"恨",layer:1,yi:"遗憾",ex:["恨别鸟惊心（《春望》）——遗憾"]},
+  {zi:"胡",layer:1,yi:"为什么；胡人",ex:["胡为乎遑遑欲何之？（《归去来兮辞》）——为什么"]},
+  {zi:"患",layer:1,yi:"忧患；祸患",ex:["不患寡而患不均（《论语》）——担忧"]},
+  {zi:"或",layer:1,yi:"有的；或许",ex:["或以为死，或以为亡（《陈涉世家》）——有的"]},
+  {zi:"疾",layer:1,yi:"疾病；痛恨",ex:["疾恶如仇——痛恨"]},
+  {zi:"及",layer:1,yi:"等到；来得及",ex:["及其所之既倦（《兰亭集序》）——等到"]},
+  {zi:"即",layer:1,yi:"立即；就是",ex:["即捕得三两头（《促织》）——即使"]},
+  {zi:"既",layer:1,yi:"已经；不久",ex:["既得志（《谏太宗十思疏》）——已经"]},
+  {zi:"假",layer:1,yi:"借；假如",ex:["假舆马者（《劝学》）——借助"]},
+  {zi:"间",layer:2,yi:"中间；间隔",ex:["奉命于危难之间（《出师表》）——中间"]},
+  {zi:"见",layer:2,yi:"看见；被",ex:["信而见疑（《屈原列传》）——被"]},
+  {zi:"解",layer:2,yi:"解开；理解",ex:["解鞍少驻初程（《扬州慢》）——解下"]},
+  {zi:"就",layer:2,yi:"靠近；完成",ex:["金就砺则利（《劝学》）——靠近"]},
+  {zi:"举",layer:2,yi:"举起；推举",ex:["举头望明月——抬起"]},
+  {zi:"绝",layer:2,yi:"断绝；横渡",ex:["假舟楫者，非能水也，而绝江河（《劝学》）——横渡"]},
+  {zi:"堪",layer:2,yi:"能够；忍受",ex:["更那堪冷落清秋节（《雨霖铃》）——忍受"]},
+  {zi:"克",layer:2,yi:"能够；攻克",ex:["克勤克俭——能够"]},
+  {zi:"类",layer:2,yi:"类似；种类",ex:["不类春风时（《山中》）——像"]},
+  {zi:"怜",layer:2,yi:"怜悯；爱惜",ex:["可怜九月初三夜（《暮江吟》）——可爱"]},
+  {zi:"弥",layer:2,yi:"满；更加",ex:["弥留之际——临终"]},
+  {zi:"莫",layer:2,yi:"没有谁；不要",ex:["莫愁前路无知己（《别董大》）——不要"]},
+  {zi:"内",layer:2,yi:"内部；接纳",ex:["内无应门五尺之僮（《陈情表》）——内部"]},
+  {zi:"期",layer:2,yi:"期限；约定",ex:["期年之后（《邹忌讽齐王纳谏》）——满一年"]},
+  {zi:"奇",layer:2,yi:"奇特；惊异",ex:["奇花异草——奇特"]},
+  {zi:"迁",layer:2,yi:"迁移；贬谪",ex:["迁客骚人（《岳阳楼记》）——贬谪"]},
+  {zi:"请",layer:2,yi:"请求；邀请",ex:["请命于孙将军（《赤壁之战》）——请示"]},
+  {zi:"穷",layer:2,yi:"尽；困窘",ex:["穷冬烈风（《送东阳马生序》）——深冬"]},
+  {zi:"求",layer:2,yi:"寻找；要求",ex:["求剑若此（《刻舟求剑》）——寻找"]},
+  {zi:"去",layer:2,yi:"离开；距离",ex:["去国怀乡（《岳阳楼记》）——离开"]},
+  {zi:"劝",layer:2,yi:"鼓励；劝说",ex:["劝学——鼓励"]},
+  {zi:"却",layer:2,yi:"后退；推辞",ex:["却之不恭——推辞"]},
+  {zi:"如",layer:2,yi:"像；假如",ex:["如期而至——按照"]},
+  {zi:"若",layer:2,yi:"像；你",ex:["若入前为寿（《鸿门宴》）——你"]},
+  {zi:"善",layer:2,yi:"好；擅长",ex:["善哉——好"]},
+  {zi:"少",layer:2,yi:"缺少；稍微",ex:["少焉（《赤壁赋》）——一会儿"]},
+  {zi:"涉",layer:2,yi:"徒步涉水；经历",ex:["涉江采芙蓉（《涉江采芙蓉》）——渡过"]},
+  {zi:"胜",layer:2,yi:"胜利；尽",ex:["不胜枚举——尽"]},
+  {zi:"识",layer:2,yi:"知道；记住",ex:["识时务者为俊杰——知道"]},
+  {zi:"使",layer:2,yi:"让；出使",ex:["使民以时（《论语》）——役使"]},
+  {zi:"是",layer:2,yi:"正确；这",ex:["是鸟也（《逍遥游》）——这"]},
+  {zi:"适",layer:2,yi:"到；恰好",ex:["适逢其时——恰好"]},
+  {zi:"书",layer:2,yi:"书写；书信",ex:["家书抵万金（《春望》）——书信"]},
+  {zi:"孰",layer:2,yi:"谁；通“熟”",ex:["人非生而知之者，孰能无惑？（《师说》）——谁"]},
+  {zi:"属",layer:2,yi:"属于；劝酒；同“嘱”",ex:["属予作文以记之（《岳阳楼记》）——嘱托"]},
+  {zi:"数",layer:2,yi:"数目；多次",ex:["数通使相窥观（《苏武传》）——多次"]},
+  {zi:"率",layer:2,yi:"率领；全都",ex:["率妻子邑人来此绝境（《桃花源记》）——带领"]},
+  {zi:"说",layer:2,yi:"劝说；高兴（同“悦”）",ex:["学而时习之，不亦说乎？（《论语》）——同“悦”，高兴"]},
+  {zi:"素",layer:2,yi:"白色；向来",ex:["素善留侯张良（《鸿门宴》）——向来"]},
+  {zi:"汤",layer:2,yi:"热水；汤药",ex:["赴汤蹈火——热水"]},
+  {zi:"徒",layer:2,yi:"徒众；只",ex:["徒劳无功——白白地"]},
+  {zi:"亡",layer:2,yi:"逃跑；灭亡",ex:["亡羊补牢——丢失"]},
+  {zi:"王",layer:2,yi:"君王；称王",ex:["沛公欲王关中（《鸿门宴》）——称王"]},
+  {zi:"望",layer:2,yi:"远望；声望",ex:["望其旗靡（《曹刿论战》）——看"]},
+  {zi:"恶",layer:2,yi:"罪恶；厌恶",ex:["好逸恶劳——厌恶"]},
+  {zi:"微",layer:2,yi:"微小；如果没有",ex:["微斯人（《岳阳楼记》）——如果没有"]},
+  {zi:"闻",layer:2,yi:"听说；闻名",ex:["闻道有先后（《师说》）——知道"]},
+  {zi:"相",layer:2,yi:"互相；辅助",ex:["相得益彰——互相"]},
+  {zi:"谢",layer:2,yi:"道歉；凋谢；告诉",ex:["多谢后世人（《孔雀东南飞》）——告诉"]},
+  {zi:"信",layer:2,yi:"信用；相信",ex:["信而见疑（《屈原列传》）——诚信"]},
+  {zi:"兴",layer:3,yi:"兴起；发动",ex:["兴尽悲来（《滕王阁序》）——兴致"]},
+  {zi:"行",layer:3,yi:"行走；品行",ex:["行仁政——推行"]},
+  {zi:"幸",layer:3,yi:"幸运；宠幸；希望",ex:["幸可广问讯（《孔雀东南飞》）——希望"]},
+  {zi:"修",layer:3,yi:"修建；修养；长",ex:["修竹——长"]},
+  {zi:"徐",layer:3,yi:"缓慢",ex:["徐公何能及君也？（《邹忌讽齐王纳谏》）——缓慢"]},
+  {zi:"许",layer:3,yi:"答应；地方",ex:["许之（《烛之武退秦师》）——答应"]},
+  {zi:"阳",layer:3,yi:"山的南面；阳光",ex:["阳春布德泽（《长歌行》）——春天"]},
+  {zi:"要",layer:3,yi:"邀请；重要；同“邀”",ex:["便要还家（《桃花源记》）——邀请"]},
+  {zi:"宜",layer:3,yi:"应该；合适",ex:["宜乎众矣（《爱莲说》）——应该"]},
+  {zi:"遗",layer:3,yi:"遗留；赠送",ex:["小学而大遗（《师说》）——遗漏"]},
+  {zi:"贻",layer:3,yi:"赠送",ex:["尝贻余核舟一（《核舟记》）——赠送"]},
+  {zi:"易",layer:3,yi:"交换；改变",ex:["以羊易之（《齐桓晋文之事》）——替换"]},
+  {zi:"阴",layer:3,yi:"山的北面；暗中",ex:["阴晴圆缺——阴暗"]},
+  {zi:"引",layer:3,yi:"拉；引导；举起",ex:["引壶觞以自酌（《归去来兮辞》）——举起"]},
+  {zi:"盈",layer:3,yi:"满；有余",ex:["彼竭我盈（《曹刿论战》）——旺盛"]},
+  {zi:"余",layer:3,yi:"剩下的；我",ex:["余幼时即嗜学（《送东阳马生序》）——我"]},
+  {zi:"逾",layer:3,yi:"越过；超过",ex:["不敢稍逾约（《送东阳马生序》）——超过"]},
+  {zi:"再",layer:3,yi:"两次；第二次",ex:["再拜献大将军足下（《鸿门宴》）——两次"]},
+  {zi:"造",layer:3,yi:"到；前往",ex:["造访——拜访"]},
+  {zi:"致",layer:3,yi:"得到；招引",ex:["致书以观（《送东阳马生序》）——得到"]},
+  {zi:"质",layer:3,yi:"本质；询问",ex:["质疑问难——询问"]},
+  {zi:"治",layer:3,yi:"治理；太平",ex:["治国——治理"]},
+  {zi:"诸",layer:3,yi:"各个；之于",ex:["投诸渤海之尾（《愚公移山》）——之于"]},
+  {zi:"走",layer:3,yi:"跑；逃跑",ex:["走送之（《送东阳马生序》）——跑"]},
+  {zi:"卒",layer:3,yi:"士兵；最终",ex:["卒获有所闻（《送东阳马生序》）——最终"]},
+  {zi:"坐",layer:3,yi:"坐着；因为",ex:["停车坐爱枫林晚（《山行》）——因为"]},
+  {zi:"作",layer:3,yi:"兴起；创作",ex:["作《师说》以贻之（《师说》）——写作"]},
+  {zi:"尚",layer:3,yi:"崇尚；还",ex:["尚能饭否（《永遇乐》）——还"]},
+  {zi:"弭",layer:3,yi:"消除",ex:["弭患——消除"]},
+  {zi:"觞",layer:3,yi:"酒杯",ex:["引壶觞以自酌（《归去来兮辞》）——酒杯"]},
+];
+
+const XUCI = [
+  {zi:"而",func:[["表并列","又、并且（前后地位相当）"],["表承接","就、然后（先后动作）"],["表转折","却、但是"],["表修饰","地（连接状语与中心词）"]],
+   ex:["温故而知新。（并列：又）","拔剑切而啖之。（承接：然后）","青出于蓝而青于蓝。（转折：却）","吾尝终日而思矣。（修饰：地）"]},
+  {zi:"何",func:[["疑问代词","什么 / 为什么 / 哪里"]],ex:["大王来何操？（拿了什么）","何者？积威之渐也。（为什么？）"]},
+  {zi:"乎",func:[["语气助词","吗、呢、吧（疑问/反诘/感叹）"],["介词","同“于”，在、从、比"]],ex:["壮士！能复饮乎？（吗）","生乎吾前。（在我之前）"]},
+  {zi:"乃",func:[["副词","于是、就、才"],["副词","竟然、却"],["表判断","是、就是"]],ex:["乃不知有汉。（竟然）","当立者乃公子扶苏。（就是）","乃下令。（于是下令）"]},
+  {zi:"其",func:[["代词","他、它、那、其中"],["语气副词","大概、难道、还是（表揣测/反诘/期望）"]],ex:["其闻道也固先乎吾。（他）","其孰能讥之乎？（难道）"]},
+  {zi:"且",func:[["连词","而且、况且"],["副词","将要、暂且"]],ex:["且壮士不死即已。（况且）","年且九十。（将要）"]},
+  {zi:"若",func:[["代词","你、你们"],["连词","像、如果"]],ex:["若入前为寿。（你）","若使烛之武见秦君。（如果）"]},
+  {zi:"所",func:[["所字结构","所+动 = ……的人/事/物（名词性）"],["与“为”呼应","表被动：为……所……"]],ex:["所见所闻。（看见的、听到的）","为仲卿母所遣。（被休弃）"]},
+  {zi:"为",func:[["动词","做、当、成为（wéi）"],["介词","给、对、替、被、因为（wèi）"]],ex:["为天下笑。（被）","为长安君计短也。（替）","可以为师矣。（做）"]},
+  {zi:"焉",func:[["兼词","于之 = 在那里 / 从这里"],["代词","之 / 何"],["语气词","了、呢（表陈述/疑问）"]],ex:["积土成山，风雨兴焉。（从这里兴起）","心不在焉。（在这里）"]},
+  {zi:"也",func:[["语气助词","表判断 / 陈述 / 提顿 / 感叹"]],ex:["城北徐公，齐国之美丽者也。（判断）","师道之不传也久矣。（提顿，不译）"]},
+  {zi:"以",func:[["介词","用、拿、凭、把、因为"],["连词","而（表目的、结果、修饰）"]],ex:["愿以十五城请易璧。（用）","樊将军以穷困来归丹。（因为）"]},
+  {zi:"因",func:[["介词","趁着、通过、依照"],["副词","于是、就"]],ex:["因击沛公于坐。（趁机）","因宾客至蔺相如门谢罪。（通过）","因地制宜。（依照）"]},
+  {zi:"于",func:[["介词","在、到、从、向、对、比、被"]],ex:["青出于蓝。（从 / 比）","受制于人。（被）","业精于勤。（由于）"]},
+  {zi:"与",func:[["介词","跟、同、替"],["连词","和"],["动词","给、参与、亲附、赞同"]],ex:["与尔三矢。（给）","与坐谈。（同）","与嬴而不助五国也。（亲附）"]},
+  {zi:"则",func:[["连词","就（承接）/ 那么 / 却（转折）"],["副词","就是（表判断）"]],ex:["居庙堂之高则忧其民。（就）","此则岳阳楼之大观也。（就是）"]},
+  {zi:"者",func:[["助词","……的人/事/物（者字结构）"],["提顿/判断","……者，……也"]],ex:["逝者如斯夫。（……的）","师者，所以传道受业解惑也。（判断）"]},
+  {zi:"之",func:[["代词","他、它、这、这些"],["助词","的（定语）/ 主谓之间取独 / 宾语前置标志 / 音节助词"],["动词","去、到"]],ex:["古之学者必有师。（的）","吾欲之南海。（去）","句读之不知。（提宾标志）","师道之不传也久矣。（取独）"]}
+];
+
+const KWEN = [{"name":"《劝学》","author":"· 荀子","orig":["君子曰：学不可以已。","青，取之于蓝，而青于蓝；冰，水为之，而寒于水。木直中绳，輮以为轮，其曲中规。虽有槁暴，不复挺者，輮使之然也。故木受绳则直，金就砺则利，君子博学而日参省乎己，则知明而行无过矣。","吾尝终日而思矣，不如须臾之所学也；吾尝跂而望矣，不如登高之博见也。登高而招，臂非加长也，而见者远；顺风而呼，声非加疾也，而闻者彰。假舆马者，非利足也，而致千里；假舟楫者，非能水也，而绝江河。君子生非异也，善假于物也。","积土成山，风雨兴焉；积水成渊，蛟龙生焉；积善成德，而神明自得，圣心备焉。故不积跬步，无以至千里；不积小流，无以成江海。骐骥一跃，不能十步；驽马十驾，功在不舍。锲而舍之，朽木不折；锲而不舍，金石可镂。蚓无爪牙之利，筋骨之强，上食埃土，下饮黄泉，用心一也。蟹六跪而二螯，非蛇鳝之穴无可寄托者，用心躁也。"],"trans":["君子说：学习是不可以停止的。","靛青是从蓝草里提取的，却比蓝草的颜色更深；冰是水凝结而成的，却比水更寒冷。木材笔直得符合墨线，用火烘烤把它弯成车轮，它的弯曲程度符合圆规。即使又晒干了，也不再挺直，这是火烤使它变成这样的。所以木材经墨线量过就直了，金属刀具在磨刀石上磨过就锋利了，君子广泛地学习并且每天检查反省自己，就会智慧明达、行为没有过错了。","我曾经整天思索，却不如片刻学到的知识多；我曾经踮起脚远望，却不如登高处看得广阔。登上高处招手，手臂并没有加长，但远处的人也能看见；顺着风呼喊，声音并没有加大，但听的人听得更清楚。借助车马的人，并不是脚走得快，却能达到千里之外；借助舟船的人，并不是会游泳，却能横渡江河。君子的资质禀性跟一般人没什么不同，只是善于借助外物罢了。","堆土成山，风雨就从这里兴起；积水成深渊，蛟龙就在这里生长；积累善行养成品德，自然就能达到很高的精神境界，具备圣人的心怀。所以不积累半步一步的行程，就无法到达千里之外；不汇聚细小的水流，就无法形成江海。骏马一跳，不能超过十步；劣马跑十天，成功在于不停止。刻一下就放弃，朽木也刻不断；坚持不懈地刻，金石也能雕刻成功。蚯蚓没有锋利的爪牙、强健的筋骨，却能上吃泥土、下饮泉水，这是因为它用心专一。螃蟹有六条腿和两个蟹钳，却没有蛇和鳝鱼的洞穴就无处容身，这是因为它用心浮躁。"],"zhushi":[["已","学不可以已","停止。"],["取","青，取之于蓝","提取。"],["于","青于蓝","比（介词，表比较）。"],["于","而寒于水","比（同上）。"],["輮","木直中绳，輮以为轮","通「煣」→ 用火烤使弯曲。"],["挺","不复挺者","伸直。"],["就","金就砺则利","靠近 / 接近。"],["砺","金就砺","磨刀石。"],["知","则知明而行无过矣","通「智」→ 智慧。"],["假","假舆马者","借助 / 利用。不是「虚假」。"],["致","致千里","到达。"],["绝","而绝江河","横渡。"],["驾","驾马者","驾车（马拉车）。"],["跬","不积跬步","半步（古人一脚迈出为「跬」，两脚为「步」）。"],["驾","驽马十驾","马拉车走一天的路程（马一天所驾之车）。"],["锲","锲而舍之","雕刻。"]]},{"name":"《师说》","author":"· 韩愈","orig":["古之学者必有师。师者，所以传道受业解惑也。人非生而知之者，孰能无惑？惑而不从师，其为惑也，终不解矣。生乎吾前，其闻道也固先乎吾，吾从而师之；生乎吾后，其闻道也亦先乎吾，吾从而师之。吾师道也，夫庸知其年之先后生于吾乎？是故无贵无贱，无长无少，道之所存，师之所存也。","嗟乎！师道之不传也久矣！欲人之无惑也难矣！古之圣人，其出人也远矣，犹且从师而问焉；今之众人，其下圣人也亦远矣，而耻学于师。是故圣益圣，愚益愚。圣人之所以为圣，愚人之所以为愚，其皆出于此乎？","爱其子，择师而教之；于其身也，则耻师焉，惑矣。彼童子之师，授之书而习其句读者，非吾所谓传其道解其惑者也。句读之不知，惑之不解，或师焉，或不焉，小学而大遗，吾未见其明也。","巫医乐师百工之人，不耻相师。士大夫之族，曰师曰弟子云者，则群聚而笑之。问之，则曰：「彼与彼年相若也，道相似也，位卑则足羞，官盛则近谀。」呜呼！师道之不复，可知矣。巫医乐师百工之人，君子不齿，今其智乃反不能及，其可怪也欤！","圣人无常师。孔子师郯子、苌弘、师襄、老聃。郯子之徒，其贤不及孔子。孔子曰：三人行，则必有我师。是故弟子不必不如师，师不必贤于弟子，闻道有先后，术业有专攻，如是而已。","李氏子蟠，年十七，好古文，六艺经传皆通习之，不拘于时，学于余。余嘉其能行古道，作《师说》以贻之。"],"trans":["古代求学的人一定有老师。老师，是用来传授道理、教授学业、解答疑难问题的人。人不是生下来就懂得道理的，谁能没有疑惑？有了疑惑却不跟从老师学习，那些成为疑惑的问题，就始终不能解开。出生在我前面的人，他懂得道理本来就比我早，我跟从他并以他为师；出生在我后面的人，如果他懂得道理也比我早，我也跟从他并以他为师。我是向他学习道理，哪管他的年龄比我大还是小呢？因此无论地位高低贵贱，无论年纪大小，道理存在的地方，就是老师存在的地方。","唉！从师求学的风气不流传已经很久了！想要人没有疑惑也难啊！古代的圣人，他们超出一般人很远，尚且跟从老师请教；现在的一般人，他们低于圣人也很远，却以向老师学习为耻。所以圣人更加圣明，愚人更加愚笨。圣人能成为圣人，愚人能成为愚人，大概都出自这个原因吧？","人们爱自己的孩子，选择老师来教他；对于自己，却以从师为耻，糊涂啊。那些孩子的老师，是教他们读书、学习断句的人，并不是我所说的传授道理、解答疑难的人。不懂得断句，不能解答疑难，有的向老师学习，有的不向老师学习，小的方面学习而大的方面遗漏，我没看出他的明智。","巫医、乐师、各种工匠，不以互相学习为耻。士大夫这类人，一说到「老师」「弟子」这样的话，就聚在一起嘲笑他。问他们，就说：「他和他年龄差不多，懂得的道理也相似，以地位低的人为师就足以感到羞耻，以官位高的人为师就近乎谄媚。」唉！从师的风气不能恢复，可以知道了。巫医、乐师、各种工匠，君子看不起他们，现在君子的见识反而赶不上他们，真是奇怪啊！","圣人没有固定的老师。孔子曾以郯子、苌弘、师襄、老聃为师。郯子这些人，他们的贤能比不上孔子。孔子说：几个人同行，其中必定有可以做我老师的人。所以学生不一定不如老师，老师不一定比学生贤能，懂得道理有早有晚，学问技艺各有专门研究，如此罢了。","李家的孩子叫蟠，十七岁，爱好古文，六经的经文和传文都普遍学习过，不受时俗的限制，向我学习。我赞许他能履行古人从师之道，写了这篇《师说》送给他。"],"zhushi":[["受","师者，所以传道受业解惑也。","通假字，通「授」，传授（师者，所以传道受业解惑也）。"],["不","惑而不从师，其为惑也，终不解矣。","通「否」（或师焉，或不焉）。"],["齿","巫医乐师百工之人，君子不齿，今其智乃反不能及，其可怪也欤！","名词意动：以…为并列、同列（君子不齿）。"],["师","古之学者必有师。","名词意动：以…为师（吾从而师之）。"],["耻","古之圣人，其出人也远矣，犹且从师而问焉；今之众人，其下圣人也亦远矣，而耻学于师。","形容词意动：以…为耻（而耻学于师）。"],["下","古之圣人，其出人也远矣，犹且从师而问焉；今之众人，其下圣人也亦远矣，而耻学于师。","方位名词作动：低于、不如（其下圣人也亦远矣）。"],["句读","彼童子之师，授之书而习其句读者，非吾所谓传其道解其惑者也。","文辞停顿处：句末停顿为句，句中停顿为读。"],["族","士大夫之族，曰师曰弟子云者，则群聚而笑之。","类（士大夫之族）。"],["贻","余嘉其能行古道，作《师说》以贻之。","赠送（作《师说》以贻之）。"],["解","师者，所以传道受业解惑也。","解答、解释（解惑）。"]]},{"name":"《过秦论》","author":"· 贾谊","orig":["秦孝公据崤函之固，拥雍州之地，君臣固守以窥周室，有席卷天下，包举宇内，囊括四海之意，并吞八荒之心。当是时也，商君佐之，内立法度，务耕织，修守战之具，外连衡而斗诸侯。于是秦人拱手而取西河之外。","孝公既没，惠文、武、昭襄蒙故业，因遗策，南取汉中，西举巴、蜀，东割膏腴之地，北收要害之郡。诸侯恐惧，会盟而谋弱秦，不爱珍器重宝肥饶之地，以致天下之士，合从缔交，相与为一。当此之时，齐有孟尝，赵有平原，楚有春申，魏有信陵。此四君者，皆明智而忠信，宽厚而爱人，尊贤而重士，约从离衡，兼韩、魏、燕、楚、齐、赵、宋、卫、中山之众。于是六国之士，有宁越、徐尚、苏秦、杜赫之属为之谋，齐明、周最、陈轸、召滑、楼缓、翟景、苏厉、乐毅之徒通其意，吴起、孙膑、带佗、倪良、王廖、田忌、廉颇、赵奢之伦制其兵。尝以十倍之地，百万之众，叩关而攻秦。秦人开关延敌，九国之师，逡巡而不敢进。秦无亡矢遗镞之费，而天下诸侯已困矣。于是从散约败，争割地而赂秦。秦有余力而制其弊，追亡逐北，伏尸百万，流血漂橹；因利乘便，宰割天下，分裂山河。强国请服，弱国入朝。","延及孝文王、庄襄王，享国之日浅，国家无事。及至始皇，奋六世之余烈，振长策而御宇内，吞二周而亡诸侯，履至尊而制六合，执敲扑而鞭笞天下，威振四海。南取百越之地，以为桂林、象郡；百越之君，俯首系颈，委命下吏。乃使蒙恬北筑长城而守藩篱，却匈奴七百余里；胡人不敢南下而牧马，士不敢弯弓而报怨。于是废先王之道，焚百家之言，以愚黔首；隳名城，杀豪杰；收天下之兵，聚之咸阳，销锋镝，铸以为金人十二，以弱天下之民。然后践华为城，因河为池，据亿丈之城，临不测之渊，以为固。良将劲弩守要害之处，信臣精卒陈利兵而谁何。天下已定，始皇之心，自以为关中之固，金城千里，子孙帝王万世之业也。","始皇既没，余威震于殊俗。然陈涉瓮牖绳枢之子，氓隶之人，而迁徙之徒也；才能不及中人，非有仲尼、墨翟之贤，陶朱、猗顿之富；蹑足行伍之间，而倔起阡陌之中，率疲弊之卒，将数百之众，转而攻秦；斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。山东豪俊遂并起而亡秦族矣。","且夫天下非小弱也，雍州之地，崤函之固，自若也。陈涉之位，非尊于齐、楚、燕、赵、韩、魏、宋、卫、中山之君也；锄櫌棘矜，非铦于钩戟长铩也；谪戍之众，非抗于九国之师也；深谋远虑，行军用兵之道，非及向时之士也。然而成败异变，功业相反，何也？试使山东之国与陈涉度长絜大，比权量力，则不可同年而语矣。然秦以区区之地，致万乘之势，序八州而朝同列，百有余年矣；然后以六合为家，崤函为宫；一夫作难而七庙隳，身死人手，为天下笑者，何也？仁义不施而攻守之势异也。"],"trans":["秦孝公占据崤山和函谷关的险固地势，拥有雍州的土地，君臣牢固防守以便伺机夺取周朝的政权，有席卷天下、包揽宇内、囊括四海的意图，吞并八方的野心。在这时，商鞅辅佐他，对内建立法规制度，致力于耕种纺织，修造防守和进攻的器械，对外实行连衡策略使诸侯互相争斗。于是秦人毫不费力地夺取了西河以外的土地。","孝公死后，惠文王、武王、昭襄王继承已有的基业，沿袭前代的策略，向南夺取汉中，向西攻取巴、蜀，向东割取肥沃的土地，向北收取要害的郡邑。诸侯恐慌，结盟谋划削弱秦国，不惜珍贵的器物、贵重的宝物和肥沃富饶的土地，用来招纳天下的士人，实行合纵，缔结盟约，互相结为一体。这时，齐有孟尝君，赵有平原君，楚有春申君，魏有信陵君。这四位君子，都明达聪慧又忠诚守信，宽宏厚道又爱护人民，尊敬贤才又重视士人，相约合纵离散连横，联合韩、魏、燕、楚、齐、赵、宋、卫、中山的军队。于是六国的士人，有宁越、徐尚、苏秦、杜赫这类人为他们出谋划策，有齐明、周最、陈轸、召滑、楼缓、翟景、苏厉、乐毅这类人沟通他们的意见，有吴起、孙膑、带佗、倪良、王廖、田忌、廉颇、赵奢这类人统率他们的军队。他们曾凭借十倍于秦的土地，百万大军，攻打函谷关进攻秦国。秦人打开关门迎敌，九国的军队却犹豫退缩不敢前进。秦人没有耗费一支箭、一个箭头，天下的诸侯已经陷入困境。于是合纵离散、盟约失败，各国争着割地贿赂秦国。秦有剩余的力量利用他们的弱点，追击逃亡的败兵，百万尸体倒下，鲜血流淌能漂起盾牌；趁着有利的形势，宰割天下，分裂山河。强国请求降服，弱国入秦朝拜。","延续到孝文王、庄襄王，统治的时间短，国家没有大事。到了秦始皇，发扬六代先王遗留下来的功业，挥动长鞭驾驭天下，吞并东周和西周、灭亡诸侯，登上至尊的帝位控制天下，用严酷的刑罚奴役天下百姓，威势震慑四海。向南夺取百越的土地，设置为桂林郡、象郡；百越的君主，低头系颈，把性命交给秦朝下级官吏。于是派蒙恬在北边修筑长城守卫边境，击退匈奴七百多里；胡人不敢到南边来放牧，勇士不敢拉弓复仇。接着废弃先王的治国之道，焚毁百家的言论，来愚弄百姓；毁坏名城，杀戮豪杰；收缴天下的兵器，聚集到咸阳，销毁锋刃箭头，铸成十二个铜人，来削弱天下百姓的反抗力量。然后依凭华山当作城墙，凭借黄河当作护城河，占据亿丈高的城墙，下临深不可测的潭水，把它作为坚固的屏障。良将强弩把守要害之处，忠实的大臣、精锐的士兵拿着锋利的兵器盘诘查问。天下已经安定，始皇的心里，自认为关中地势险固，方圆千里的坚固城池，是子孙万代称帝称王的基业。","始皇死后，余威还震慑着边远地区。然而陈涉是用破瓮做窗户、用绳子系户枢的穷苦人家的孩子，是为人耕作的雇农，又是被征发戍边的人；才能赶不上普通人，没有孔子、墨翟那样的贤能，没有陶朱、猗顿那样的富有；投身在军队行列之中，在田野间突然兴起，率领疲惫的士兵，带领几百人，掉转头来攻打秦朝；砍下树木作兵器，举起竹竿当旗帜，天下人像云一样聚集、像回声一样应和，担着粮食如影随形地跟着。崤山以东的豪杰于是一起起事，灭亡了秦的宗族。","再说天下并没有变小变弱，雍州的土地、崤山函谷关的险固，还是原来的样子。陈涉的地位，并不比齐、楚、燕、赵、韩、魏、宋、卫、中山的国君尊贵；锄头木棍，并不比钩戟长矛锋利；被征发戍边的人，并不比九国的军队强大；深谋远虑、行军用兵的本领，也比不上过去的那些谋士。可是成功失败完全不同，功业事业恰恰相反，这是为什么呢？假使拿崤山以东的诸侯国与陈涉量量长短、比比大小，衡量权势、比较力量，那就不能相提并论了。然而秦国凭借区区之地，发展到万乘兵车的国势，统制八州、使同列诸侯来朝拜，已经有一百多年了；然后把天地四方当作自己的家，把崤山函谷关当作宫墙；一个人发难就使七庙毁坏，自身死在别人手里，被天下人耻笑，这是为什么呢？是因为不施行仁义，而攻取天下和保守天下的形势不同啊。"],"zhushi":[["没","孝公既没，惠文、武、昭襄蒙故业，因遗策，南取汉中，西举巴、蜀，东割膏腴之地，北收要害之郡。","通「殁」，死亡（孝公既没）。"],["从","诸侯恐惧，会盟而谋弱秦，不爱珍器重宝肥饶之地，以致天下之士，合从缔交，相与为一。","通「纵」，合纵，六国联合抗秦（合从缔交）。"],["衡","当是时也，商君佐之，内立法度，务耕织，修守战之具，外连衡而斗诸侯。","通「横」，连横（外连衡而斗诸侯）。"],["景","于是六国之士，有宁越、徐尚、苏秦、杜赫之属为之谋，齐明、周最、陈轸、召滑、楼缓、翟景、苏厉、乐毅之徒通其意，吴起、孙膑、带佗、倪良、王廖、田忌、廉颇、赵奢之伦制其兵。","通「影」，像影子一样（赢粮而景从），名作状。"],["有","秦孝公据崤函之固，拥雍州之地，君臣固守以窥周室，有席卷天下，包举宇内，囊括四海之意，并吞八荒之心。","通「又」，用于整数与零数之间（百有馀年矣）。"],["倔","然陈涉瓮牖绳枢之子，氓隶之人，而迁徙之徒也；才能不及中人，非有仲尼、墨翟之贤，陶朱、猗顿之富；蹑足行伍之间，而倔起阡陌之中，率疲弊之卒，将数百之众，转而攻秦；斩木为兵，揭竿为旗，天下云集响应，赢粮而景从。","通「崛」，突起、兴起（倔起阡陌之中）。"],["席","秦孝公据崤函之固，拥雍州之地，君臣固守以窥周室，有席卷天下，包举宇内，囊括四海之意，并吞八荒之心。","名作状：像席子一样（席卷天下）。"],["包","秦孝公据崤函之固，拥雍州之地，君臣固守以窥周室，有席卷天下，包举宇内，囊括四海之意，并吞八荒之心。","名作状：像包裹一样（包举宇内）。"],["囊","秦孝公据崤函之固，拥雍州之地，君臣固守以窥周室，有席卷天下，包举宇内，囊括四海之意，并吞八荒之心。","名作状：像口袋一样（囊括四海）。"],["斗","当是时也，商君佐之，内立法度，务耕织，修守战之具，外连衡而斗诸侯。","使动：使…相斗（外连衡而斗诸侯）。"],["弱","诸侯恐惧，会盟而谋弱秦，不爱珍器重宝肥饶之地，以致天下之士，合从缔交，相与为一。","使动：使…削弱（弱天下之民）。"],["愚","于是废先王之道，焚百家之言，以愚黔首；隳名城，杀豪杰；收天下之兵，聚之咸阳，销锋镝，铸以为金人十二，以弱天下之民。","使动：使…愚昧（以愚黔首）。"],["履","及至始皇，奋六世之余烈，振长策而御宇内，吞二周而亡诸侯，履至尊而制六合，执敲扑而鞭笞天下，威振四海。","名词作动：登上（履至尊而制六合）。"],["却","乃使蒙恬北筑长城而守藩篱，却匈奴七百余里；胡人不敢南下而牧马，士不敢弯弓而报怨。","使动：使…退却（却匈奴七百余里）。"],["橹","秦有余力而制其弊，追亡逐北，伏尸百万，流血漂橹；因利乘便，宰割天下，分裂山河。","大盾牌（流血漂橹）。"]]},{"name":"《阿房宫赋》","author":"· 杜牧","orig":["六王毕，四海一，蜀山兀，阿房出。覆压三百余里，隔离天日。骊山北构而西折，直走咸阳。二川溶溶，流入宫墙。五步一楼，十步一阁；廊腰缦回，檐牙高啄；各抱地势，钩心斗角。盘盘焉，囷囷焉，蜂房水涡，矗不知其几千万落。长桥卧波，未云何龙？复道行空，不霁何虹？高低冥迷，不知西东。歌台暖响，春光融融；舞殿冷袖，风雨凄凄。一日之内，一宫之间，而气候不齐。","妃嫔媵嫱，王子皇孙，辞楼下殿，辇来于秦。朝歌夜弦，为秦宫人。明星荧荧，开妆镜也；绿云扰扰，梳晓鬟也；渭流涨腻，弃脂水也；烟斜雾横，焚椒兰也。雷霆乍惊，宫车过也；辘辘远听，杳不知其所之也。一肌一容，尽态极妍，缦立远视，而望幸焉。有不见者，三十六年。","燕赵之收藏，韩魏之经营，齐楚之精英，几世几年，剽掠其人，倚叠如山。一旦不能有，输来其间。鼎铛玉石，金块珠砾，弃掷逦迤，秦人视之，亦不甚惜。","嗟乎！一人之心，千万人之心也。秦爱纷奢，人亦念其家。奈何取之尽锱铢，用之如泥沙？使负栋之柱，多于南亩之农夫；架梁之椽，多于机上之工女；钉头磷磷，多于在庾之粟粒；瓦缝参差，多于周身之帛缕；直栏横槛，多于九土之城郭；管弦呕哑，多于市人之言语。使天下之人，不敢言而敢怒。独夫之心，日益骄固。戍卒叫，函谷举，楚人一炬，可怜焦土！","呜呼！灭六国者六国也，非秦也；族秦者秦也，非天下也。嗟夫！使六国各爱其人，则足以拒秦；使秦复爱六国之人，则递三世可至万世而为君，谁得而族灭也？秦人不暇自哀，而后人哀之；后人哀之而不鉴之，亦使后人而复哀后人也。"],"trans":["六国灭亡，天下统一，蜀地的山光秃了，阿房宫建成了。它覆盖三百多里，遮天蔽日。从骊山北边建起，折向西面，一直通到咸阳。渭水和樊川缓缓流淌，流入宫墙。五步一座楼，十步一座阁；走廊曲折如腰带回环，檐角像鸟嘴向高处啄；各随地形，彼此环抱呼应、屋角相向。盘旋委曲，像蜂房像水涡，高耸地不知有几千万座。长桥横卧水波上，没有云怎么出现了龙？复道凌空而过，不是雨后初晴怎么出现了彩虹？高高低低使人迷糊，分不清南北西东。歌台上传出温暖的声音，像春光那样融和；舞殿里飘动冷冽的衣袖，像风雨那样凄冷。一天之内，一座宫殿之中，而气候却不一样。","六国的妃嫔侍妾、王子皇孙，离开自己的楼阁宫殿，被车拉着来到秦国。早晚唱歌弹琴，成了秦国的宫人。明亮的星星闪烁，是她们打开了梳妆的镜子；绿云缭绕，是她们早晨梳理发髻；渭水涨起一层油腻，是她们倒掉的脂粉水；烟雾斜横，是她们焚烧椒兰等香料。雷霆忽然惊响，是宫车经过；车轮声越听越远，不知它驶向哪里。每一处肌肤、每一种姿态，都极尽娇美，久久站立远望，盼望皇帝宠幸。有的宫女竟一辈子没见过皇帝，长达三十六年。","燕国赵国收藏的奇珍，韩国魏国聚敛的宝物，齐国楚国的精华，经过几世几年，从人民那里掠夺来，堆积如山。一旦保不住，都运送到阿房宫中。把宝鼎当作铁锅，把美玉当作石头，把黄金当作土块，把珍珠当作沙砾，丢弃得到处都是，秦人看到这些，也不很爱惜。","唉！一个人的心思，就是千万人的心思啊。秦王喜欢繁华奢侈，人民也顾念自己的家。为什么掠取时一丝一毫都不放过，使用时却像泥沙一样随便？使支撑大梁的柱子，比田里的农夫还多；架在梁上的椽子，比织机上的女工还多；闪闪的钉头，比粮仓里的谷粒还多；参差不齐的瓦缝，比全身的丝缕还多；直的横的栏杆，比九州的城郭还多；嘈杂的乐器声，比集市上人们的言语还多。使天下的人民，嘴上不敢说，心里却敢愤怒。独夫秦始皇的心，一天天更加骄傲顽固。戍卒一声呐喊，函谷关被攻占，楚人放起一把火，可怜化作一片焦土！","唉！灭亡六国的是六国自己，不是秦国；灭亡秦族的是秦人自己，不是天下人。唉！假使六国各自爱护自己的人民，就足以抵抗秦国；假使秦国也爱护六国的人民，那么可以传递三世乃至万世而做皇帝，谁能够灭掉它呢？秦人来不及为自己哀叹，而后人为他们哀叹；后人为他们哀叹却不引以为鉴，也会使更后来的人再来哀叹后人了。"],"zhushi":[["毕","六王毕，四海一，蜀山兀，阿房出。","完了、结束，指六国灭亡（六王毕）。"],["一","六王毕，四海一，蜀山兀，阿房出。","数词作动：统一（四海一）。"],["兀","六王毕，四海一，蜀山兀，阿房出。","山秃，指树木被砍光（蜀山兀）。"],["缦","五步一楼，十步一阁；廊腰缦回，檐牙高啄；各抱地势，钩心斗角。","萦绕（廊腰缦回）。"],["气候","一日之内，一宫之间，而气候不齐。","古今异义：景致、气氛，非天气（而气候不齐）。"],["族","灭六国者六国也，非秦也；族秦者秦也，非天下也。","名词作动：灭族（族秦者秦也）。"],["焦土","戍卒叫，函谷举，楚人一炬，可怜焦土！","名词作动：化为焦土（可怜焦土）。"],["铛","鼎铛玉石，金块珠砾，弃掷逦迤，秦人视之，亦不甚惜。","名词意动：把鼎当作铛（鼎铛玉石）。"],["石","鼎铛玉石，金块珠砾，弃掷逦迤，秦人视之，亦不甚惜。","名词意动：把玉当作石头（鼎铛玉石）。"],["块","鼎铛玉石，金块珠砾，弃掷逦迤，秦人视之，亦不甚惜。","名词意动：把金当作土块（金块珠砾）。"],["砾","鼎铛玉石，金块珠砾，弃掷逦迤，秦人视之，亦不甚惜。","名词意动：把珠当作瓦砾（金块珠砾）。"]]},{"name":"《岳阳楼记》","author":"· 范仲淹","orig":["庆历四年春，滕子京谪守巴陵郡。越明年，政通人和，百废具兴。乃重修岳阳楼，增其旧制，刻唐贤今人诗赋于其上。属予作文以记之。","予观夫巴陵胜状，在洞庭一湖。衔远山，吞长江，浩浩汤汤，横无际涯；朝晖夕阴，气象万千。此则岳阳楼之大观也。前人之述备矣。然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？","若夫淫雨霏霏，连月不开，阴风怒号，浊浪排空；日星隐曜，山岳潜形；商旅不行，樯倾楫摧；薄暮冥冥，虎啸猿啼。登斯楼也，则有去国怀乡，忧谗畏讥，满目萧然，感极而悲者矣。","至若春和景明，波澜不惊，上下天光，一碧万顷；沙鸥翔集，锦鳞游泳；岸芷汀兰，郁郁青青。而或长烟一空，皓月千里，浮光跃金，静影沉璧，渔歌互答，此乐何极！登斯楼也，则有心旷神怡，宠辱偕忘，把酒临风，其喜洋洋者矣。","嗟夫！予尝求古仁人之心，或异二者之为，何哉？不以物喜，不以己悲；居庙堂之高则忧其民，处江湖之远则忧其君。是进亦忧，退亦忧。然则何时而乐耶？其必曰「先天下之忧而忧，后天下之乐而乐」乎！噫！微斯人，吾谁与归？\n时六年九月十五日。"],"trans":["庆历四年的春天，滕子京被贬官做巴陵郡的太守。到了第二年，政事顺利，百姓和乐，各种荒废的事业都兴办起来。于是重新修建岳阳楼，扩大它原有的规模，把唐代贤人和今人的诗赋刻在上面。嘱托我写一篇文章来记述这件事。","我看那巴陵郡的美好景色，全在洞庭湖上。它连接远山，吞吐长江，水势浩大，无边无际；早晴晚阴，气象千变万化。这就是岳阳楼的雄伟景象。前人的记述已经很详尽了。既然这样，那么北面通向巫峡，南面直到潇水湘水，被贬的官吏和诗人，大多在这里聚会，看了自然景物而触发的感情，怎能不有所不同呢？","像那连绵不断的雨纷纷而下，整月不放晴，阴冷的风怒吼，浑浊的浪冲向天空；太阳和星星隐藏了光辉，山岳隐没了形迹；商人和旅客不能通行，桅杆倒下、船桨折断；傍晚天色昏暗，老虎长啸、猿猴啼叫。登上这座楼，就会产生离开国都、怀念家乡，担心谗言、惧怕讥讽，满眼萧条，感慨到极点而悲伤的心情了。","至于春风和煦、阳光明媚的时候，湖面平静，上下天色湖光相接，一片碧绿，广阔无际；沙洲上的鸥鸟时而飞翔时而停歇，美丽的鱼儿游来游去；岸上的香草、小洲上的兰花，香气浓郁，颜色青翠。有时大片烟雾完全消散，明月朗照千里，浮动的光像跳动的金子，静静的月影像沉下的玉璧，渔夫的歌声互相唱和，这种快乐哪有穷尽！登上这座楼，就会感到心胸开阔、精神愉快，光荣和屈辱一并忘掉，端着酒杯迎着清风，那真是喜洋洋的快乐啊。","唉！我曾经探求古代品德高尚的人的心思，或许不同于以上两种表现，为什么呢？不因外物好坏和自己得失而或喜或悲；在朝廷做高官就担忧他的百姓，处在僻远的江湖就担忧他的君王。这样进朝做官也担忧，退处江湖也担忧。既然这样，那么什么时候才快乐呢？那一定要说「在天下人忧愁之前先忧愁，在天下人快乐之后才快乐」吧！唉！如果没有这种人，我同谁一道呢？\n写于庆历六年九月十五日。"],"zhushi":[["具","越明年，政通人和，百废具兴。","通「俱」，全、都（百废具兴）。"],["属","属予作文以记之。","通「嘱」，嘱咐（属予作文以记之）。"],["夫","予观夫巴陵胜状，在洞庭一湖。","发语词/指示代词（若夫、嗟夫）。"],["大观","此则岳阳楼之大观也。","雄伟景象（岳阳楼之大观也）。"],["薄","若夫淫雨霏霏，连月不开，阴风怒号，浊浪排空；日星隐曜，山岳潜形；商旅不行，樯倾楫摧；薄暮冥冥，虎啸猿啼。","迫近（薄暮冥冥）。"],["景","至若春和景明，波澜不惊，上下天光，一碧万顷；沙鸥翔集，锦鳞游泳；岸芷汀兰，郁郁青青。","日光，古今异义（春和景明），非风景。"],["集","至若春和景明，波澜不惊，上下天光，一碧万顷；沙鸥翔集，锦鳞游泳；岸芷汀兰，郁郁青青。","鸟停息，古今异义（沙鸥翔集），非聚集。"],["先","其必曰「先天下之忧而忧，后天下之乐而乐」乎！","在…之前（先天下之忧而忧），意动/作动。"],["后","其必曰「先天下之忧而忧，后天下之乐而乐」乎！","在…之后（后天下之乐而乐），意动/作动。"],["微","微斯人，吾谁与归？","如果没有（微斯人，吾谁与归）。"],["骚人","然则北通巫峡，南极潇湘，迁客骚人，多会于此，览物之情，得无异乎？","诗人，源出《离骚》（迁客骚人）。"]]},{"name":"《赤壁赋》","author":"· 苏轼","orig":["壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。清风徐来，水波不兴。举酒属客，诵明月之诗，歌窈窕之章。少焉，月出于东山之上，徘徊于斗牛之间。白露横江，水光接天。纵一苇之所如，凌万顷之茫然。浩浩乎如冯虚御风，而不知其所止；飘飘乎如遗世独立，羽化而登仙。","于是饮酒乐甚，扣舷而歌之。歌曰：「桂棹兮兰桨，击空明兮溯流光。渺渺兮予怀，望美人兮天一方。」客有吹洞箫者，倚歌而和之。其声呜呜然，如怨如慕，如泣如诉，余音袅袅，不绝如缕。舞幽壑之潜蛟，泣孤舟之嫠妇。","苏子愀然，正襟危坐而问客曰：「何为其然也？」客曰：「『月明星稀，乌鹊南飞』，此非曹孟德之诗乎？西望夏口，东望武昌，山川相缪，郁乎苍苍，此非孟德之困于周郎者乎？方其破荆州，下江陵，顺流而东也，舳舻千里，旌旗蔽空，酾酒临江，横槊赋诗，固一世之雄也，而今安在哉？况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。寄蜉蝣于天地，渺沧海之一粟。哀吾生之须臾，羡长江之无穷。挟飞仙以遨游，抱明月而长终。知不可乎骤得，托遗响于悲风。」","苏子曰：「客亦知夫水与月乎？逝者如斯，而未尝往也；盈虚者如彼，而卒莫消长也。盖将自其变者而观之，则天地曾不能以一瞬；自其不变者而观之，则物与我皆无尽也，而又何羡乎！且夫天地之间，物各有主，苟非吾之所有，虽一毫而莫取。惟江上之清风，与山间之明月，耳得之而为声，目遇之而成色，取之无禁，用之不竭。是造物者之无尽藏也，而吾与子之所共适。」","客喜而笑，洗盏更酌。肴核既尽，杯盘狼籍。相与枕藉乎舟中，不知东方之既白。"],"trans":["壬戌年秋天，七月十六日，我和客人在赤壁之下泛舟游览。清风缓缓吹来，江面水波不兴。举起酒杯劝客人饮酒，朗诵《明月》的诗篇，歌唱《窈窕》的乐章。一会儿，月亮从东山上升起，在斗宿和牛宿之间徘徊。白茫茫的雾气横贯江面，水光连着天际。任凭一片苇叶般的小船随意漂荡，越过那茫茫万顷的江面。多么浩荡啊，像凌空驾风而行，不知将停留在何处；多么飘逸啊，像脱离了人世、无牵无挂，飞升成仙。","这时喝酒喝得十分高兴，敲着船舷唱起歌来。歌词说：「桂木的棹啊兰木的桨，划开清澈的江水啊逆着流水的波光。我的情怀啊多么深远，眺望美人啊在那遥远的一方。」客人中有吹洞箫的，按着歌声吹箫伴奏。那箫声呜呜作响，像怨恨像思慕，像哭泣像倾诉，尾声细弱悠长，像不断的丝线。能使深谷里潜藏的蛟龙起舞，使孤舟上的寡妇落泪。","我顿时脸色改变，整理衣襟端正坐下，问客人说：「为什么吹得这样悲凉呢？」客人说：「『月明星稀，乌鹊南飞』，这不是曹孟德的诗句吗？向西望是夏口，向东望是武昌，山川环绕，树木茂密苍翠，这不是曹孟德被周瑜围困的地方吗？当他攻破荆州，攻下江陵，顺着长江向东进发的时候，战船首尾相接千里，军旗遮蔽天空，他面对大江斟酒，横执着长矛吟诗，本来是一代的英雄啊，可如今在哪里呢？何况我和你在江边打鱼砍柴，以鱼虾为伴侣、以麋鹿为朋友，驾着一片叶子似的小船，举起葫芦做的酒杯互相劝酒。在天地之间寄托像蜉蝣一样短暂的生命，渺小得像大海里的一粒小米。哀叹我们生命的短暂，羡慕长江的无穷无尽。想偕同飞仙遨游，与明月一起长存。知道这些不可能一下子得到，只好把箫声的余音寄托在悲凉的秋风中。」","我说：「你也知道那水和月亮吗？逝去的像这样（江水），却并没有真正流走；时圆时缺的像那样（月亮），却终究没有增减。如果从变化的角度看，那么天地间的事物连一眨眼的工夫都不能保持原样；从不变的角度看，那么万物和我们都是无穷无尽的，又何必羡慕呢！再说天地之间，万物各有主宰，如果不是我所有的，即使一丝一毫也不拿取。只有江上的清风，和山间的明月，耳朵听到就成了声音，眼睛看到就成了颜色，取用它们没有人禁止，享用它们不会竭尽。这是大自然无穷无尽的宝藏，是我和你可以共同享用的。」","客人高兴地笑了，洗净酒杯重新斟酒。菜肴果品已经吃尽，酒杯菜盘杂乱地放着。大家互相枕着垫着睡在船中，不知不觉东方已经发白。"],"zhushi":[["属","举酒属客，诵明月之诗，歌窈窕之章。","通「嘱」，劝酒（举酒属客）。"],["冯","浩浩乎如冯虚御风，而不知其所止；飘飘乎如遗世独立，羽化而登仙。","通「凭」，凭靠（冯虚御风）。"],["少焉","少焉，月出于东山之上，徘徊于斗牛之间。","一会儿（少焉，月出于东山之上）。"],["既望","壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。","农历每月十六日（七月既望）。"],["纵","纵一苇之所如，凌万顷之茫然。","任凭（纵一苇之所如）。"],["侣","况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。","意动：以…为伴侣（侣鱼虾而友麋鹿）。"],["友","况吾与子渔樵于江渚之上，侣鱼虾而友麋鹿，驾一叶之扁舟，举匏樽以相属。","意动：以…为朋友（侣鱼虾而友麋鹿）。"],["舞","舞幽壑之潜蛟，泣孤舟之嫠妇。","使动：使…起舞（舞幽壑之潜蛟）。"],["泣","其声呜呜然，如怨如慕，如泣如诉，余音袅袅，不绝如缕。","使动：使…哭泣（泣孤舟之嫠妇）。"],["西","西望夏口，东望武昌，山川相缪，郁乎苍苍，此非孟德之困于周郎者乎？","名作状：向西（西望夏口）。"],["下","壬戌之秋，七月既望，苏子与客泛舟游于赤壁之下。","名词作动：攻下（下江陵）。"],["缪","西望夏口，东望武昌，山川相缪，郁乎苍苍，此非孟德之困于周郎者乎？","通「缭」，缭绕（山川相缪）。"],["藉","相与枕藉乎舟中，不知东方之既白。","垫、枕（相与枕藉乎舟中）。"]]},{"name":"《烛之武退秦师》","author":"· 《左传》","orig":["晋侯、秦伯围郑，以其无礼于晋，且贰于楚也。晋军函陵，秦军氾南。","佚之狐言于郑伯曰：「国危矣，若使烛之武见秦君，师必退。」公从之。辞曰：「臣之壮也，犹不如人；今老矣，无能为也已。」公曰：「吾不能早用子，今急而求子，是寡人之过也。然郑亡，子亦有不利焉！」许之。","夜缒而出，见秦伯，曰：「秦、晋围郑，郑既知亡矣。若亡郑而有益于君，敢以烦执事。越国以鄙远，君知其难也。焉用亡郑以陪邻？邻之厚，君之薄也。若舍郑以为东道主，行李之往来，共其乏困，君亦无所害。且君尝为晋君赐矣，许君焦、瑕，朝济而夕设版焉，君之所知也。夫晋，何厌之有？既东封郑，又欲肆其西封，若不阙秦，将焉取之？阙秦以利晋，唯君图之。」秦伯说，与郑人盟。使杞子、逢孙、杨孙戍之，乃还。","子犯请击之。公曰：「不可。微夫人之力不及此。因人之力而敝之，不仁；失其所与，不知；以乱易整，不武。吾其还也。」亦去之。"],"trans":["晋文公、秦穆公围攻郑国，因为郑国曾对晋文公无礼，并且对楚国怀有二心。晋军驻扎在函陵，秦军驻扎在氾水的南面。","佚之狐对郑文公说：「国家危险了，如果派烛之武去见秦君，秦国的军队一定会撤退。」郑文公听从了他。（烛之武）推辞说：「我壮年的时候，尚且不如别人；现在老了，不能做什么了。」郑文公说：「我不能早任用您，现在危急时才来求您，这是我的过错。然而郑国灭亡了，对您也不利啊！」（烛之武）答应了他。","夜里用绳子把烛之武从城上吊下去，出来见秦穆公，说：「秦、晋围攻郑国，郑国已经知道要灭亡了。如果灭掉郑国对您有好处，那就冒昧地拿这件事麻烦您。越过别国而把远地当作边邑，您知道这是很难的。哪里用得着灭掉郑国来给邻国增加土地呢？邻国的势力雄厚了，您的势力就相对削弱了。如果放过郑国把它作为东方道路上招待过往宾客的主人，外交使者往来，供给他们缺少的东西，对您也没有什么害处。况且您曾经给过晋君恩惠，他答应给您焦、瑕两地，早上渡过黄河晚上就修筑防御工事，这是您所知道的。晋国，哪里有满足的时候？已经在东边使郑国成为它的边境，又想扩张它西边的边界，如果不侵损秦国，将从哪里取得土地？侵损秦国来使晋国得利，希望您考虑这件事。」秦穆公很高兴，就与郑国结盟。派杞子、逢孙、杨孙驻守郑国，就撤军回去了。","子犯请求袭击秦军。晋文公说：「不行。没有那个人的力量，我是到不了这个地位的。借助别人的力量却又去损害他，这是不仁义；失掉自己的同盟国，这是不明智；用散乱代替整齐，这是不勇武。我们还是回去吧。」也撤离了郑国。"],"zhushi":[["说","」秦伯说，与郑人盟。","通「悦」，高兴（秦伯说）。"],["共","若舍郑以为东道主，行李之往来，共其乏困，君亦无所害。","通「供」，供给（共其乏困）。"],["知","夜缒而出，见秦伯，曰：「秦、晋围郑，郑既知亡矣。","通「智」，明智（失其所与，不知）。"],["厌","夫晋，何厌之有？","通「餍」，满足（何厌之有）。"],["贰","晋侯、秦伯围郑，以其无礼于晋，且贰于楚也。","名词作动：怀二心、从属二主（且贰于楚也）。"],["军","晋军函陵，秦军氾南。","名词作动：驻军（晋军函陵）。"],["鄙","越国以鄙远，君知其难也。","意动：把…当作边邑（越国以鄙远）。"],["封","既东封郑，又欲肆其西封，若不阙秦，将焉取之？","名词作动：使…成为疆界（既东封郑）。"],["阙","既东封郑，又欲肆其西封，若不阙秦，将焉取之？","使动：使…削减（阙秦以利晋）。"],["行李","若舍郑以为东道主，行李之往来，共其乏困，君亦无所害。","古今异义：外交使者（行李之往来），非行李箱。"],["夫人","微夫人之力不及此。","\"夫(fú)人\"：那个人（微夫人之力不及此），非妻子。"]]},{"name":"《鸿门宴》","author":"· 司马迁《史记》","orig":["沛公军霸上，未得与项羽相见。沛公左司马曹无伤使人言于项羽曰：「沛公欲王关中，使子婴为相，珍宝尽有之。」项羽大怒曰：「旦日飨士卒，为击破沛公军！」当是时，项羽兵四十万，在新丰鸿门；沛公兵十万，在霸上。范增说项羽曰：「沛公居山东时，贪于财货，好美姬。今入关，财物无所取，妇女无所幸，此其志不在小。吾令人望其气，皆为龙虎，成五采，此天子气也。急击勿失！」","楚左尹项伯者，项羽季父也，素善留侯张良。张良是时从沛公，项伯乃夜驰之沛公军，私见张良，具告以事，欲呼张良与俱去，曰：「毋从俱死也。」张良曰：「臣为韩王送沛公，沛公今事有急，亡去不义，不可不语。」良乃入，具告沛公。沛公大惊，曰：「为之奈何？」张良曰：「谁为大王为此计者？」曰：「鲰生说我曰『距关，毋内诸侯，秦地可尽王也』。故听之。」良曰：「料大王士卒足以当项王乎？」沛公默然，曰：「固不如也。且为之奈何？」张良曰：「请往谓项伯，言沛公不敢背项王也。」沛公曰：「君安与项伯有故？」张良曰：「秦时与臣游，项伯杀人，臣活之；今事有急，故幸来告良。」沛公曰：「孰与君少长？」良曰：「长于臣。」沛公曰：「君为我呼入，吾得兄事之。」张良出，要项伯。项伯即入见沛公。沛公奉卮酒为寿，约为婚姻，曰：「吾入关，秋毫不敢有所近，籍吏民，封府库，而待将军。所以遣将守关者，备他盗之出入与非常也。日夜望将军至，岂敢反乎！愿伯具言臣之不敢倍德也。」项伯许诺，谓沛公曰：「旦日不可不蚤自来谢项王。」沛公曰：「诺。」","于是项伯复夜去，至军中，具以沛公言报项王。因言曰：「沛公不先破关中，公岂敢入乎？今人有大功而击之，不义也。不如因善遇之。」项王许诺。","沛公旦日从百余骑来见项王，至鸿门，谢曰：「臣与将军戮力而攻秦，将军战河北，臣战河南，然不自意能先入关破秦，得复见将军于此。今者有小人之言，令将军与臣有郤。」项王曰：「此沛公左司马曹无伤言之。不然，籍何以至此？」项王即日因留沛公与饮。项王、项伯东向坐；亚父南向坐，——亚父者，范增也；沛公北向坐；张良西向侍。范增数目项王，举所佩玉玦以示之者三，项王默然不应。范增起，出，召项庄，谓曰：「君王为人不忍。若入前为寿，寿毕，请以剑舞，因击沛公于坐，杀之。不者，若属皆且为所虏！」庄则入为寿。寿毕，曰：「君王与沛公饮，军中无以为乐，请以剑舞。」项王曰：「诺。」项庄拔剑起舞。项伯亦拔剑起舞，常以身翼蔽沛公，庄不得击。","于是张良至军门见樊哙。樊哙曰：「今日之事何如？」良曰：「甚急！今者项庄拔剑舞，其意常在沛公也。」哙曰：「此迫矣！臣请入，与之同命。」哙即带剑拥盾入军门。交戟之卫士欲止不内。樊哙侧其盾以撞，卫士仆地。哙遂入，披帷西向立，瞋目视项王，头发上指，目眦尽裂。项王按剑而跽曰：「客何为者？」张良曰：「沛公之参乘樊哙者也。」项王曰：「壮士！——赐之卮酒。」则与斗卮酒。哙拜谢，起，立而饮之。项王曰：「赐之彘肩。」则与一生彘肩。樊哙覆其盾于地，加彘肩上，拔剑切而啖之。项王曰：「壮士！能复饮乎？」樊哙曰：「臣死且不避，卮酒安足辞！夫秦王有虎狼之心，杀人如不能举，刑人如恐不胜，天下皆叛之。怀王与诸将约曰『先破秦入咸阳者王之』。今沛公先破秦入咸阳，毫毛不敢有所近，封闭宫室，还军霸上，以待大王来。故遣将守关者，备他盗出入与非常也。劳苦而功高如此，未有封侯之赏，而听细说，欲诛有功之人，此亡秦之续耳。窃为大王不取也！」项王未有以应，曰：「坐。」樊哙从良坐。","坐须臾，沛公起如厕，因招樊哙出。沛公已出，项王使都尉陈平召沛公。沛公曰：「今者出，未辞也，为之奈何？」樊哙曰：「大行不顾细谨，大礼不辞小让。如今人方为刀俎，我为鱼肉，何辞为？」于是遂去，乃令张良留谢。良问曰：「大王来何操？」曰：「我持白璧一双，欲献项王；玉斗一双，欲与亚父。会其怒，不敢献。公为我献之。」张良曰：「谨诺。」当是时，项王军在鸿门下，沛公军在霸上，相去四十里。沛公则置车骑，脱身独骑，与樊哙、夏侯婴、靳强、纪信等四人持剑盾步走，从郦山下，道芷阳间行。沛公谓张良曰：「从此道至吾军，不过二十里耳。度我至军中，公乃入。」沛公已去，间至军中。张良入谢，曰：「沛公不胜杯杓，不能辞。谨使臣良奉白璧一双，再拜献大王足下；玉斗一双，再拜奉大将军足下。」项王曰：「沛公安在？」良曰：「闻大王有意督过之，脱身独去，已至军矣。」项王则受璧，置之坐上。亚父受玉斗，置之地，拔剑撞而破之，曰：「唉！竖子不足与谋！夺项王天下者必沛公也。吾属今为之虏矣！」","沛公至军，立诛杀曹无伤。"],"trans":["沛公的军队驻扎在霸上，没能和项羽相见。沛公的左司马曹无伤派人对项羽说：「沛公想在关中称王，让子婴做相，珍宝全都归他所有。」项羽大怒说：「明天犒劳士兵，替我打败沛公的军队！」这时，项羽的兵有四十万，驻扎在新丰鸿门；沛公的兵有十万，驻扎在霸上。范增劝项羽说：「沛公在山东时，贪图财货，喜爱美女。现在进了关，财物一点不取，妇女一个不亲近，这说明他的志向不在小处。我派人观望他上方的云气，都呈现龙虎的形状，结成五彩，这是天子的云气啊。赶快攻打，不要失去时机！」","楚国的左尹项伯，是项羽的叔父，一向与留侯张良交好。张良这时跟随着沛公，项伯就连夜骑马跑到沛公军营，私下会见张良，把事情全部告诉他，想叫张良和他一起离开，说：「不要跟着（沛公）一起送死。」张良说：「我替韩王送沛公，沛公现在情况危急，逃走是不仁义的，不能不告诉他。」张良就进去，把情况全部告诉了沛公。沛公大惊，说：「怎么办呢？」张良说：「谁给大王出的这个计策？」沛公说：「一个浅陋的小人劝我说『把守函谷关，不要放诸侯进来，秦国的土地可以全部占领而称王』。所以听了他的话。」张良说：「估计大王的军队足以抵挡项王吗？」沛公沉默了一会儿，说：「本来不如啊。那该怎么办？」张良说：「请让我去告诉项伯，说沛公不敢背叛项王。」沛公说：「您怎么和项伯有旧交？」张良说：「秦朝的时候他和我交往，项伯杀了人，我救了他；现在情况危急，所以幸亏他来告诉我。」沛公说：「你和项伯谁年纪大？」张良说：「他比我大。」沛公说：「您替我叫他进来，我要像对待兄长一样侍奉他。」张良出去，邀请项伯。项伯就进去见沛公。沛公捧着一杯酒祝项伯长寿，约定结为儿女亲家，说：「我进了关，财物丝毫不敢沾边，登记官吏人民，封存府库，等待将军到来。之所以派将领守关，是为了防备其他盗贼进出和意外的变故。我日夜盼望将军到来，哪里敢反叛呢！希望您向项王详细说明我不敢忘恩负义。」项伯答应了，对沛公说：「明天不可不早些来亲自向项王道歉。」沛公说：「好。」","于是项伯又连夜离开，回到军营，把沛公的话全部报告项王。趁机进言说：「沛公不先攻破关中，您难道敢进来吗？现在人家有大功却去攻打他，这是不仁义的。不如就此好好地对待他。」项王答应了。","沛公第二天带着一百多人马来见项王，到了鸿门，道歉说：「我和将军合力攻打秦国，将军在黄河以北作战，我在黄河以南作战，然而自己没想到能先入关攻破秦国，能够在这里再见到将军。现在有小人的谣言，使将军和我产生了隔阂。」项王说：「这是沛公的左司马曹无伤说的。不然，我凭什么到这地步？」项王当天就留下沛公和他饮酒。项王、项伯面向东坐；亚父面向南坐——亚父就是范增；沛公面向北坐；张良面向西侍立。范增多次给项王使眼色，举起所佩带的玉玦示意他三次，项王默默地没有反应。范增起身，出去，召来项庄，对他说：「君王为人不忍心。你进去上前敬酒，敬酒完毕，请求舞剑，趁机在座位上刺击沛公，杀掉他。否则，你们这些人都将被他俘虏！」项庄就进去敬酒。敬酒完毕，说：「君王和沛公饮酒，军营中没有什么可以用来取乐的，请让我舞剑。」项王说：「好。」项庄拔出剑起舞。项伯也拔出剑起舞，常常用身体像鸟翼一样掩护沛公，项庄不能刺击。","这时张良到军门见樊哙。樊哙说：「今天的事怎么样？」张良说：「很危急！现在项庄拔剑起舞，他的用意总在沛公身上。」樊哙说：「这太紧迫了！请让我进去，跟他同生共死。」樊哙就带着剑拿着盾牌闯进军门。拿戟交叉守卫的士兵想阻止不让他进。樊哙侧过他的盾牌撞去，卫士倒在地上。樊哙就进去，掀开帷帐面向西站着，瞪着眼睛看项王，头发向上竖起，眼角都裂开了。项王握着剑挺直身子问：「来客是干什么的？」张良说：「是沛公的陪乘樊哙。」项王说：「壮士！——赏他一杯酒。」就给了他一大杯酒。樊哙拜谢，起身，站着喝了。项王说：「赏他一条猪腿。」就给了他一条生猪腿。樊哙把他的盾牌扣在地上，把猪腿放在上面，拔出剑切着吃起来。项王说：「壮士！能再喝吗？」樊哙说：「我死尚且不怕，一杯酒哪里值得推辞！秦王有虎狼一样的心肠，杀人唯恐不能杀尽，处罚人唯恐不能用尽酷刑，天下人都背叛他。怀王和诸将约定说『先打败秦军进入咸阳的封他为王』。现在沛公先打败秦军进入咸阳，一点东西都不敢靠近，封闭了宫室，退军驻扎在霸上，等待大王到来。之所以派将领守关，是为了防备其他盗贼进出和意外的变故。这样劳苦功高，没有封侯的赏赐，反而听信小人的谗言，想杀有功的人，这是走灭亡的秦朝的老路罢了。我私下认为大王不该采取这种做法！」项王没有话来回答，说：「坐。」樊哙挨着张良坐下。","坐了一会儿，沛公起来上厕所，趁机招呼樊哙出来。沛公出去后，项王派都尉陈平去召沛公。沛公说：「现在出来，没有告辞，怎么办？」樊哙说：「做大事不必顾及细枝末节，行大礼不必回避小的责备。现在人家正是刀砧板，我们是鱼和肉，还告辞什么呢？」于是就离去，让张良留下辞谢。张良问：「大王来的时候带了什么？」沛公说：「我拿了一双白璧，想献给项王；一双玉斗，想送给亚父。正碰上他们发怒，不敢献。您替我献给他们。」张良说：「遵命。」这时，项王军队在鸿门下，沛公军队在霸上，相距四十里。沛公就丢下车辆人马，脱身独自骑马，和樊哙、夏侯婴、靳强、纪信等四个人拿着剑和盾牌步行逃跑，从骊山脚下，取道芷阳抄小路走。沛公对张良说：「从这条路到我们军营，不过二十里罢了。估计我到了军营，您再进去。」沛公已经离开，抄小路到了军中。张良进去辞谢，说：「沛公禁不起酒力，不能告辞。谨此派臣张良捧着一双白璧，拜两拜敬献大王足下；一双玉斗，拜两拜敬献大将军足下。」项王说：「沛公在哪里？」张良说：「听说大王有意责备他，脱身独自离开，已经回到军营了。」项王就接受了璧，放在座位上。亚父接受玉斗，放在地上，拔出剑击碎了它，说：「唉！这小子不值得和他共谋大事！夺走项王天下的人一定是沛公。我们这些人现在要被他俘虏了！」","沛公回到军营，立刻杀掉了曹无伤。"],"zhushi":[["军","沛公军霸上","名词作动词 → 驻军。千万别翻译成「军队」！"],["霸","军霸上","「霸上」是地名；「霸」本义为称霸，此处作地名不译。"],["旦","旦日飨士卒","明天（旦日=第二天）。不是「早晨」。"],["飨","飨士卒","犒劳（用酒食招待）。高频考点。"],["卒","飨士卒","士兵。注意与「突然」（仓卒）区分。"],["说","鲰生说我曰","劝说（shuì）。不是「说话」或「高兴」。"],["距","距关，毋内诸侯","通「拒」 → 把守。"],["内","毋内诸侯","通「纳」 → 接纳 / 放进来。"],["备","备他盗之出入与非常也","防备。今义是「准备」，别搞混。"],["驰","项伯乃夜驰之沛公军","骑马快跑。古义偏「疾驰」，今义偏「松开」。"],["之","夜驰之沛公军","到……去（动词）。不是助词「的」！"],["具","具告以事","详细地（副词）。通「俱」，全、都。"],["要","要项伯","通「邀」 → 邀请。"],["约","约为婚姻","约定。"],["婚姻","约为婚姻","古今异义 → 亲家（儿女亲家）。今义是夫妻关系。"],["故","君安与项伯有故？","老交情（名词）。不是「所以」。"],["安","君安与项伯有故？","怎么（疑问副词）。"],["活","项伯活之","使动用法 → 使……活下来。"],["从","沛公旦日从百余骑","使动用法 → 使……跟从（带领）。读zòng。"],["谢","旦日不可不蚤自来谢项王","道歉。不是「感谢」。"],["蚤","不可不蚤自来","通「早」。"],["坐","项王、项伯东向坐","坐着。（古人「东向坐」为面朝东，最尊位。）"],["因","因言曰","趁机。不是「因为」。"],["王","沛公欲王关中","名词作动词 → 称王（wàng）。"],["幸","妇女无所幸","宠幸（封建时代皇帝亲临或宠爱）。"],["善","素善留侯张良","交好 / 与……友善（形容词作动词）。"],["素","素善留侯张良","向来 / 一向。"],["数","范增数目项王","多次（shuò）。不是「数字」。"],["目","范增数目项王","名词作动词 → 使眼色。"],["举","举所佩玉玦以示之者三","举起。"],["三","以示之者三","多次（古代「三」常表虚数，非实数）。"],["若","若入前为寿","你（第二人称代词）。"],["寿","入前为寿","敬酒（动词）。不是「寿命」。"],["翼","常以身翼蔽沛公","名词作状语 → 像鸟张开翅膀一样。"],["蔽","翼蔽沛公","掩护 / 遮挡。"],["披","披帷西向立","掀开。不是「披上」。"],["瞋","瞋目视项王","瞪大眼睛。"],["啖","啖生彘肩","吃。"],["胜","沛公不胜杯杓","承受 / 经得起（shēng）。"],["刑","刑人如恐不胜","名词作动词 → 惩罚 / 杀人。"],["胜","刑人如恐不胜","尽 / 完（shēng）。"],["还","道芷阳间行，还军霸上","回去。"],["道","道芷阳间行","名词作动词 → 取道 / 经过。"],["间","道芷阳间行","抄小路（jiàn）。不是「中间」。"],["行","道芷阳间行","走。"],["再","再拜献大王足下","两次（古人「再」专指两次，三次叫「三」）。"]]}];
+
+/* ===================== 高频课文 数据 + 渲染 ===================== */
+const TIKU = {
+"《劝学》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["学不可以已——已：停止","金就砺则利——就：接近、靠近","而绝江河——绝：横渡","驽马十驾——驾：驾车"],a:3,d:["已=停止，释义正确","就=接近、靠近，释义正确","绝=横渡，释义正确","驾=马拉车走一天的路程（马一天所驾之车），不是「驾车」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["假舆马者——假：假装","声非加疾也——疾：疾病","君子生非异也——生：通「性」，资质、禀赋","非能水也——水：河水"],a:2,d:["假=借助、利用，不是「假装」","疾=强，指声音宏大，不是「疾病」","生通「性」，资质、禀赋，解释正确","水=名词作动词，游水，不是「河水」"]},
+{t:"「木直中绳」中「中」的意思是（　）",o:["中间","符合","射中","中等"],a:1,d:["中读 zhòng 为「符合」义，不是「中间」","中（zhòng）=符合，木料笔直得符合墨线，解释正确","「中」此处非「射中」义","「中」此处非「中等」义"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["青，取之于蓝——取：提取","𫐓以为轮——𫐓：通「煣」，用火烤使弯曲","则知明而行无过矣——知：通「智」，智慧","善假于物也——假：虚假"],a:3,d:["取=提取（于蓝中提取），释义正确","𫐓通「煣」，用火烤使弯曲，释义正确","知通「智」，智慧，释义正确","假=借助、利用，不是「虚假」"]},
+{t:"下列句中「而」字用法与其他三项不同的一项是（　）",o:["青，取之于蓝，而青于蓝","冰，水为之，而寒于水","君子博学而日参省乎己","非能水也，而绝江河"],a:2,d:["表转折（却），与题干类相同","表转折（却），与题干类相同","表递进（并且、而且），与其他三项不同","表转折（却），与题干类相同"]},
+{t:"下列句中「于」字用法与「而青于蓝」中「于」相同的一项是（　）",o:["青，取之于蓝","而寒于水","善假于物也","圣心备焉"],a:1,d:["于=从（表处所），与题干「比」不同","于=比（表比较），与题干相同","于=引进对象（对/向），与题干不同","本句无「于」字"]},
+{t:"下列句中「之」字用法与「蚓无爪牙之利」中「之」相同的一项是（　）",o:["冰，水为之","非蛇鳝之穴无可寄托者","筋骨之强","不如须臾之所学也"],a:2,d:["之=代词（代冰），与题干不同","之=助词「的」，与题干不同","之=定语后置标志，与「爪牙之利」相同","之=助词，取消句子独立性，与题干不同"]},
+{t:"下列句中不含通假字的一项是（　）",o:["虽有槁暴","则知明而行无过矣","君子生非异也","君子博学而日参省乎己"],a:3,d:["有通假：有=又，暴=曝","有通假：知=智","有通假：生=性","无通假字，符合题意"]},
+{t:"下列句中加点词属于古今异义的一项是（　）",o:["君子博学而日参省乎己——博学","青，取之于蓝——取","冰，水为之——为","积善成德——成"],a:0,d:["博学：古义「广泛地学习」，今义「学问广博」，属古今异义","取：古今同义（提取）","为：古今同义（形成、凝结）","成：古今同义（形成）"]},
+{t:"下列句中加点词活用类型相同的一组是（　）",o:["假舟楫者，非能水也／上食埃土","木直中绳／其曲中规","上食埃土，下饮黄泉／君子博学而日参省乎己","假舆马者／善假于物也"],a:2,d:["水=名作动，上=名作状，类型不同","直=形作动，曲=形作名，类型不同","上/下/日均为名作状（向上、向下、每天），类型相同","两组均非活用，类型不同"]},
+{t:"下列句中加点词属于名词作状语的一项是（　）",o:["假舟楫者，非能水也","上食埃土，下饮黄泉","其曲中规","木直中绳"],a:1,d:["水：名词作动词（游水）","上/下：名词作状语（向上、向下）","曲：形容词作名词（弯度）","直：形容词作动词（变直）"]},
+{t:"下列句中加点词活用类型与其他三项不同的一项是（　）",o:["假舟楫者，非能水也","上食埃土","下饮黄泉","日参省乎己"],a:0,d:["水：名词作动词（游水），与其他三项不同","上：名词作状语（向上）","下：名词作状语（向下）","日：名词作状语（每天）"]},
+{t:"下列句式与「青，取之于蓝」相同的一项是（　）",o:["冰，水为之","蚓无爪牙之利","而寒于水","锲而不舍"],a:2,d:["判断句（冰是水凝结成的），与题干不同","定语后置（锋利的爪牙），与题干不同","状语后置（于水寒），与题干「于蓝取之」相同","省略句，与题干不同"]},
+{t:"下列句子属于判断句的一项是（　）",o:["冰，水为之","无以至千里","锲而舍之","圣心备焉"],a:0,d:["判断句：冰是水凝结而成的","固定结构「无以」，非判断句","省略主语的承接句","一般陈述句"]},
+{t:"下列句子翻译正确的一项是（　）",o:["青，取之于蓝，而青于蓝——靛青是从蓝草里提取的，却比蓝草的颜色更深","木直中绳——木头笔直地射中了绳子","君子生非异也——君子的生命不是不同的","上食埃土，下饮黄泉——上面吃泥土，下面喝泉水"],a:0,d:["翻译准确，要点（取于蓝/青于蓝）齐全","误译「中绳」为「射中绳子」，应为「符合墨线」","误译「生」为「生命」，应为「本性」","误译「上/下」为「上面/下面」，应为「向上/向下」"]},
+{t:"「锲而不舍，金石可镂」的正确译文是（　）",o:["刻一下就放弃，金石也可以雕刻","坚持不懈地刻，金石也能雕刻成功","用锲子雕刻却不放弃","雕刻而不舍弃工具"],a:1,d:["把「不舍」误译成「放弃」，语义相反","锲=刻，舍=放弃，镂=雕刻，译文准确","「锲」是动词「刻」，非工具","漏译「可镂」（能雕刻成功）"]},
+{t:"「君子博学而日参省乎己，则知明而行无过矣」的正确译文是（　）",o:["君子广泛地学习并且每天检查反省自己，就会智慧明达、行为没有过错了","君子学识渊博，每天参加反省自己","君子广泛地学习并且每天三次省察自己","君子学习广博，每天反省，就不会有过错"],a:0,d:["译文完整准确，参=检查、省=反省、知通智","「博学」误为「学识渊博」，「参省」误为「参加」","「日」误为「每天三次」，应为「每天」","漏译「日参省乎己」的检查义，且「博学」误为「学习广博」"]},
+{t:"下列对《劝学》内容分析不正确的一项是（　）",o:["文章开篇提出「学不可以已」的中心论点","用「青出于蓝」「冰寒于水」说明学习可以使人提高","用「积土成山」「积水成渊」说明学习贵在积累","用「骐骥一跃，不能十步」说明学习要有天赋"],a:3,d:["开篇即点明中心论点，分析正确","比喻论证说明学习使人超越，分析正确","比喻论证说明积累，分析正确","该例意在说明贵在坚持，而非「天赋」"]},
+{t:"下列对文章论证方法理解正确的一项是（　）",o:["全文主要运用比喻论证和对比论证","全文只用了举例论证","没有引用任何经典","主要是道理论证，无比喻"],a:0,d:["大量比喻（青出于蓝、登高而招）与对比（骐骥/驽马、蚓/蟹）","文章以比喻论证为主，非举例","「积土成山」等均用比喻，非引用经典","以比喻为主，并非无比喻"]},
+{t:"下列关于《劝学》的说法不正确的一项是（　）",o:["作者荀子，名况，战国末期赵国人","「劝」的意思是「劝勉、鼓励」","荀子主张「性善论」","荀子强调后天学习的重要性"],a:2,d:["荀子生平信息正确","「劝学」即劝勉学习","荀子主张「性恶论」，非「性善论」","荀子重视后天学习改造，说法正确"]}
+],
+"《师说》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["古之学者必有师——学者：求学的人","师道之不传也久矣——传：流传","小学而大遗——遗：丢弃","六艺经传皆通习之——传：传记"],a:3,d:["学者=求学的人（古义），释义正确","传=流传，释义正确","遗=丢弃、遗漏，释义正确","经传的「传」指解释经书的著作（如《左传》），不是「传记」"]},
+{t:"「吾师道也」中「师」的意思是（　）",o:["老师","学习、效法","军队","从师"],a:1,d:["师=名词（老师），与「吾师道也」中动词用法不符","师=名词作动词，学习、效法，解释正确","师无「军队」义","师=名词（老师），与句中动词用法不符"]},
+{t:"「惑而不从师」中「惑」的意思是（　）",o:["有了疑惑","糊涂","使……迷惑","欺骗"],a:0,d:["惑=有疑惑（名词作动词），解释正确","「糊涂」是「惑矣」中「惑」的用法","使动用法不适用于此","「欺骗」义不适用于此"]},
+{t:"「圣人无常师」中「常」的意思是（　）",o:["经常","固定的","常常","寻常"],a:1,d:["常=经常，不合句意（圣人无固定的老师）","常=固定的，解释正确","常=常常，不合句意","常=寻常，不合句意"]},
+{t:"下列句中「之」字用法与「巫医乐师百工之人」中「之」相同的一项是（　）",o:["古之学者必有师","人非生而知之者","句读之不知","郯子之徒"],a:3,d:["之=助词「的」，与题干（代词）不同","之=代词（代道理），指代对象不同","之=宾语前置标志，与题干不同","之=指示代词（这些），与「百工之人」相同"]},
+{t:"下列句中「其」字用法与其他三项不同的一项是（　）",o:["其闻道也固先乎吾","其皆出于此乎","爱其子","其出人也远矣"],a:1,d:["其=代词（他），指人","其=表推测语气（大概），与其他三项不同","其=代词（他的），指子","其=代词（他），指圣人"]},
+{t:"下列句中「乎」字表比较的一项是（　）",o:["生乎吾前","其闻道也固先乎吾","夫庸知其年之先后生于吾乎","学于余"],a:1,d:["乎=介词（在），表处所","乎=介词，表比较（比），符合题意","乎=语气词（呢），表反问","本句无「乎」字，且「于」表对象"]},
+{t:"下列句中含通假字的一项是（　）",o:["授之书而习其句读者","六艺经传皆通习之","或师焉，或不焉","闻道有先后"],a:2,d:["无通假字","无通假字","不=否（通假字），指不跟从老师学习","无通假字"]},
+{t:"下列句中加点词属于古今异义的一项是（　）",o:["古之学者必有师——学者","传道受业——受","无贵无贱——贱","术业有专攻——攻"],a:0,d:["学者：古义「求学的人」，今义「有学问的人」，属古今异义","受通「授」，属通假而非古今异义","贱=低贱，古今同义","攻=研究、学习，古今同义"]},
+{t:"下列句中加点词不属于意动用法的一项是（　）",o:["吾从而师之","而耻学于师","孔子师郯子","吾师道也"],a:3,d:["师之=以之为师，意动用法","耻学=以学为耻，意动用法","师郯子=以郯子为师，意动用法","师道：师=名词作动词（学习），非意动用法"]},
+{t:"下列句中加点词属于名词作动词的一项是（　）",o:["其下圣人也亦远矣","小学而大遗","不耻相师","吾从而师之"],a:0,d:["下=低于（名词作动词），符合题意","小/大=形容词作名词（小的方面/大的方面）","耻=意动用法（以……为耻）","师之=意动用法（以……为师）"]},
+{t:"与「吾从而师之」中「师」用法相同的一项是（　）",o:["师道之不传也久矣","孔子师郯子","古之学者必有师","惑而不从师"],a:1,d:["师道：师=名词作动词（学习），与题干（意动）不同","师郯子：以郯子为师，同为意动用法","师=名词（老师）","师=名词（老师）"]},
+{t:"下列句式与「惑之不解」相同的一项是（　）",o:["师者，所以传道受业解惑也","不拘于时","句读之不知","其闻道也固先乎吾"],a:2,d:["判断句（……者，……也），与题干不同","被动句（于表被动），与题干不同","宾语前置（不知句读），与题干「不解惑」相同","状语后置（先乎吾），与题干不同"]},
+{t:"下列句子属于被动句的一项是（　）",o:["师者，所以传道受业解惑也","不拘于时","三人行，则必有我师","道之所存，师之所存也"],a:1,d:["判断句，非被动","「于」表被动（不被时俗拘束），符合题意","一般陈述句","判断句（……也），非被动"]},
+{t:"下列句子翻译正确的一项是（　）",o:["师者，所以传道受业解惑也——老师，是用来传授道理、教授学业、解答疑惑的人","是故圣益圣，愚益愚——所以圣人和愚人都更加圣明愚笨","小学而大遗——小学没有毕业就丢失大东西","君子不齿——君子没有牙齿"],a:0,d:["译文准确，「所以」=用来……的人","「益」误译为「更加圣明愚笨」，应为「圣明的人更加圣明、愚昧的人更加愚昧」","「小学」古义「小的方面学习」，非「小学未毕业」","「不齿」=不屑一提，非「没有牙齿」"]},
+{t:"「三人行，则必有我师」的正确译文是（　）",o:["几个人同行，其中必定有人可以做我的老师","三个人行走，就一定要拜老师","三人行路，必须要有老师","三个人走路，老师必定在其中"],a:0,d:["「三人」泛指几人同行，译文准确","「必有我师」误为「拜老师」","「必有」误为「必须有」，语义偏差","「我师」指「可以做我老师的人」，非「我的老师在场」"]},
+{t:"「闻道有先后，术业有专攻，如是而已」的正确译文是（　）",o:["懂得道理有先有后，学问技艺各有专门研究，如此罢了","听说道路有先有后，技术有进攻","听到道理有先有后，学术事业有专门进攻","闻道有先后，术业有专攻，是这样而不是那样"],a:0,d:["译文准确，攻=研究、如是=如此","「闻道」误为「听说道路」，「专攻」误为「进攻」","「术业」误为「学术事业」","「如是而已」误译，应为此罢了"]},
+{t:"下列对《师说》内容理解不正确的一项是（　）",o:["论述了从师学习的必要性和原则","「师道之不传也久矣」指从师学习的风尚失传已久","作者认为巫医乐师百工之人不值得学习","作者以孔子从师为例证明「圣人无常师」"],a:2,d:["把握了文章主旨，理解正确","「师道」指从师风尚，理解正确","作者肯定「百工之人」不耻相师，用以反衬士大夫之族，并非认为他们不值得学习","以孔子师郯子等为例，理解正确"]},
+{t:"下列对文章论证特色分析正确的一项是（　）",o:["运用对比论证（古之圣人与今之众人等）","全文没有举例","只用了比喻论证","以抒情为主"],a:0,d:["古之圣人/今之众人、爱其子/于其身等多处对比，分析正确","文章有孔子师郯子等举例","文章以对比为主，非比喻","文章以说理为主，非抒情"]},
+{t:"下列说法不正确的一项是（　）",o:["韩愈，字退之，唐代文学家","《师说》中「说」是一种议论文体","「六艺经传皆通习之」中「六艺」指礼、乐、射、御、书、数","李蟠年十七，好古文"],a:2,d:["韩愈生平信息正确","「说」为议论文体，说法正确","此处「六艺」指六经（诗书礼乐易春秋），非礼乐射御书数","李蟠信息正确"]}
+],
+"《过秦论》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["秦孝公据崤函之固——固：险固的地势","务耕织——务：从事、致力于","会盟而谋弱秦——弱：削弱","不爱珍器重宝肥饶之地——爱：喜爱"],a:3,d:["固=形容词作名词（险固的地势），释义正确","务=从事、致力于，释义正确","弱=使动（削弱），释义正确","爱=吝惜，不是「喜爱」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["履至尊而制六合——制：控制","执敲扑而鞭笞天下——鞭笞：用鞭子抽打","却匈奴七百余里——却：使……退却","山东豪俊遂并起而亡秦族矣——山东：山东省"],a:3,d:["制=控制，释义正确","鞭笞=名词作动词（用鞭子抽打），释义正确","却=使动（使……退却），释义正确","山东=崤山以东，不是「山东省」"]},
+{t:"「奋六世之余烈」中「烈」的意思是（　）",o:["猛烈","功业","烈火","壮烈"],a:1,d:["烈=猛烈，不合句意","烈=功业（遗留下来的功业），解释正确","烈=烈火，不合句意","烈=壮烈，不合句意"]},
+{t:"下列加点词解释正确的一项是（　）",o:["因遗策——因：沿袭","致万乘之势——致：招致","序八州而朝同列——序：次序","一夫作难——难：困难"],a:0,d:["因=沿袭（因遗策=沿袭先王的策略），解释正确","致=达到，不是「招致」","序=名词作动词（统制、招致），不是「次序」","难=起事、发难，不是「困难」"]},
+{t:"下列句中「以」字用法与「焚百家之言，以愚黔首」中「以」相同的一项是（　）",o:["尝以十倍之地","以弱天下之民","铸以为金人十二","然后以六合为家"],a:1,d:["以=介词（用、凭借），与题干（表目的）不同","以=连词（来），表目的，与题干相同","以=介词（把），与题干不同","以=介词（把），与题干不同"]},
+{t:"下列句中「之」字用法与「攻守之势异也」中「之」相同的一项是（　）",o:["收天下之兵","聚之咸阳","销锋镝","仁义不施"],a:0,d:["之=助词「的」，与题干相同","之=代词（代兵器），与题干不同","本句无「之」字","本句无「之」字"]},
+{t:"下列句中「而」字表修饰关系的一项是（　）",o:["于是秦人拱手而取西河之外","强国请服，弱国入朝","履至尊而制六合","一夫作难而七庙隳"],a:0,d:["「拱手（地）夺取」，「而」连接状语与中心词，表修饰","本句无「而」字","履至尊而后制六合，表承接","「而」表因果/承接，非修饰"]},
+{t:"下列句中不含通假字的一项是（　）",o:["外连衡而斗诸侯","合从缔交","赢粮而景从","流血漂橹"],a:3,d:["衡=横（通假）","从=纵（通假）","景=影（通假）","无通假字，符合题意"]},
+{t:"下列句中加点词属于古今异义的一项是（　）",o:["山东豪俊遂并起——山东","兵刃既接——兵","于是秦人拱手——拱手","良将劲弩守要害——要害"],a:0,d:["山东=崤山以东，今指山东省，属古今异义","兵=兵器，古今同义","拱手=两手合抱，古今同义","要害=重要地方，古今同义"]},
+{t:"下列句中加点词属于使动用法的一项是（　）",o:["外连衡而斗诸侯——斗","南取百越之地——取","据亿丈之城——据","临不测之渊——临"],a:0,d:["斗=使……争斗，使动用法","取=攻取，一般动词","据=占据，一般动词","临=面对，一般动词"]},
+{t:"下列句中加点词活用类型与「序八州而朝同列」中「朝」相同的一项是（　）",o:["却匈奴七百余里——却","南取汉中——南","囊括四海之意——囊","履至尊而制六合——履"],a:0,d:["却=使……退却，与「朝」（使……朝拜）同为使动","南=名词作状语（向南）","囊=名词作状语（像囊一样）","履=名词作动词（登上）"]},
+{t:"下列句中加点词属于名词作动词的一项是（　）",o:["子孙帝王万世之业也——帝王","席卷天下——席","天下云集响应——云","赢粮而景从——景"],a:0,d:["帝王=称帝称王，名词作动词","席=名词作状语（像席子一样）","云=名词作状语（像云一样）","景=通「影」，名词作状语（像影子一样）"]},
+{t:"下列句式与「非抗于九国之师也」相同的一项是（　）",o:["为天下笑者","铸以为金人十二","谪戍之众，非抗于九国之师也","仁义不施"],a:2,d:["被动句（为……笑），与题干不同","定语后置/省略，与题干不同","「于九国之师」为状语后置，与题干同型","宾语前置（不施仁义），与题干不同"]},
+{t:"下列句子属于被动句的一项是（　）",o:["为天下笑者，何也","据亿丈之城","一夫作难而七庙隳","焚百家之言"],a:0,d:["「为天下笑」中「为」表被动","一般陈述句","「七庙隳」可视为无标志被动，但「为天下笑者」更典型","一般陈述句"]},
+{t:"「一夫作难而七庙隳，身死人手，为天下笑者，何也」的正确译文是（　）",o:["一个人发难，七座祖庙被毁，自身死在他人手里，被天下人耻笑，是什么原因呢","一个男人起义，七庙被毁","一个人作难，七庙被烧","一旦发生战乱，宗庙倒塌，身体被人杀死"],a:0,d:["译文准确：一夫=陈涉，隳=毁坏，为=被","「一夫」误为「一个男人」，且漏译「为天下笑」","「隳」误为「被烧」，应为「被毁」","「身死人手」误为「身体被人杀死」，应为「自身死在他人手里」"]},
+{t:"「天下云集响应，赢粮而景从」的正确译文是（　）",o:["天下人像云一样聚集，像回声一样应和，背着粮食如影随形地跟着","天下云朵聚集响应，背着粮食","天下人聚集响应，赢粮和景从","天下云集，响应号召"],a:0,d:["译文准确：云/响/景（影）均为名词作状语","「云集」误为「云朵聚集」","漏译名词作状语的修辞效果","「景从」未译出（如影随形）"]},
+{t:"「仁义不施而攻守之势异也」的正确译文是（　）",o:["因为不施行仁义，所以攻和守的形势就不同了","仁义不施行，进攻和防守的势力不同","不施仁义的人，攻守之势不同","仁义不施，攻守都变了"],a:0,d:["译文准确：施=施行，势=形势","「势」误为「势力」","「不施仁义」误加「的人」，主客颠倒","漏译「而」的因果关联"]},
+{t:"下列对《过秦论》理解不正确的一项是（　）",o:["文章通过秦的兴亡论证「仁义不施而攻守之势异也」","文中用大量铺陈排比增强气势","作者认为秦亡的根本原因是「陈涉起义」","「过秦」即「指出秦的过失」"],a:2,d:["把握中心论点，理解正确","铺陈排比是本文特色，理解正确","秦亡根本原因是「仁义不施」、失民心，陈涉起义只是导火索","「过秦」即指责秦的过失，理解正确"]},
+{t:"下列对文章内容分析正确的一项是（　）",o:["秦孝公时「拱手而取西河之外」说明秦的强大始于孝公","秦始皇「焚百家之言」是为了发展文化","秦亡是因为六国联合进攻","陈涉「瓮牖绳枢」说明他出身富贵"],a:0,d:["秦孝公用商鞅变法而强，分析正确","焚书是愚民政策，非发展文化","六国联合也未能胜秦","「瓮牖绳枢」形容出身贫寒"]},
+{t:"下列关于《过秦论》的说法不正确的一项是（　）",o:["「论」是古代议论文体","《过秦论》分上中下三篇","「七庙」指天子的宗庙","贾谊是东汉政论家"],a:3,d:["「论」为议论文体，说法正确","《过秦论》确分上中下三篇","七庙为天子宗庙，说法正确","贾谊是西汉政论家，非东汉"]}
+],
+"《阿房宫赋》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["六王毕，四海一——毕：完结","蜀山兀，阿房出——兀：光秃","直走咸阳——走：奔跑","廊腰缦回——缦：萦绕"],a:2,d:["毕=完结，释义正确","兀=光秃，释义正确","走=趋向、延伸，不是「奔跑」","缦=萦绕，释义正确"]},
+{t:"下列加点词解释正确的一项是（　）",o:["各抱地势——抱：环绕、依随","矗不知其几千万落——落：落下","盘盘焉——焉：怎么","尽态极妍——妍：厌恶"],a:0,d:["抱=依随（各按地势），解释正确","落=量词（座、所），不是「落下」","焉=……的样子（词尾），不是「怎么」","妍=美丽，不是「厌恶」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["缦立远视，而望幸焉——幸：幸运","剽掠其人——剽：抢劫","倚叠如山——倚叠：堆积","使负栋之柱——负：承担"],a:0,d:["幸=皇帝驾临/宠幸，不是「幸运」","剽=抢劫、掠夺，释义正确","倚叠=堆积，释义正确","负=承担（支撑），释义正确"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["使六国各爱其人——爱：爱护","则足以拒秦——拒：抗拒","秦人不暇自哀——暇：空闲","族秦者秦也——族：家族"],a:3,d:["爱=爱护，释义正确","拒=抗拒、抵挡，释义正确","暇=空闲，释义正确","族=灭族（名词作动词），不是「家族」"]},
+{t:"下列句中「而」字用法与其他三项不同的一项是（　）",o:["骊山北构而西折","一日之内，一宫之间，而气候不齐","缦立远视，而望幸焉","秦人不暇自哀，而后人哀之"],a:1,d:["而=表承接（然后），与题干类相同","而=表转折（却），与其他三项不同","而=表目的/承接（以便），与题干类相同","而=表承接（然后），与题干类相同"]},
+{t:"下列句中「之」字用法与其他三项不同的一项是（　）",o:["杳不知其所之也","燕赵之收藏","一人之心","用之如泥沙"],a:0,d:["之=动词（往、到），与其他三项不同","之=助词「的」","之=助词「的」","之=代词（代珍宝）"]},
+{t:"下列句中「而」字表转折的一项是（　）",o:["骊山北构而西折","一日之内，一宫之间，而气候不齐","缦立远视，而望幸焉","亦使后人而复哀后人也"],a:1,d:["而=表承接（然后）","而=表转折（同一宫内气候却不相同），符合题意","而=表目的（以便）","而=表承接"]},
+{t:"下列句中含通假字的一项是（　）",o:["取之尽锱铢","暴秦之欲无厌","缦立远视","瓦缝参差"],a:1,d:["无通假字","厌=餍（满足），含通假字","无通假字","无通假字"]},
+{t:"下列句中加点词不属于古今异义的一项是（　）",o:["韩魏之经营——经营","可怜焦土——可怜","楚人一炬——一炬","直走咸阳——走"],a:2,d:["经营=收藏的珍宝（古义），属古今异义","可怜=可惜（古义），属古今异义","一炬=一把火，古今同义","走=趋向（古义），属古今异义"]},
+{t:"下列句中加点词不属于名词作状语的一项是（　）",o:["骊山北构而西折——北、西","朝歌夜弦——朝、夜","日益骄固——日","燕赵之收藏——收藏"],a:3,d:["北/西=名词作状语（向北、向西）","朝/夜=名词作状语（在早晨、在夜里）","日=名词作状语（一天天地）","收藏=动词作名词（收藏的珍宝）"]},
+{t:"下列句中加点词属于名词作动词的一项是（　）",o:["未云何龙——龙","鼎铛玉石——铛","金块珠砾——砾","廊腰缦回——腰"],a:0,d:["龙=出现龙，名词作动词","铛=意动（把……当作铛）","砾=意动（把……当作碎石）","腰=名词作状语（像腰部一样）"]},
+{t:"下列句中加点词活用类型与「后人哀之而不鉴之」中「鉴」相同的一项是（　）",o:["族秦者秦也——族","朝歌夜弦——歌","可怜焦土——焦土","鼎铛玉石——铛"],a:3,d:["族=名词作动词（灭族）","歌=名词作动词（唱歌）","焦土=名词作动词（化为焦土）","铛=意动（把……当作铛），与「鉴」（以……为鉴）同类"]},
+{t:"下列句子属于被动句的一项是（　）",o:["函谷举","一人之心，千万人之心也","多于南亩之农夫","辘辘远听"],a:0,d:["函谷举=函谷关被攻占，无标志被动句","判断句（……也）","状语后置","一般陈述句"]},
+{t:"下列句式与「多于南亩之农夫」相同的一项是（　）",o:["秦人不暇自哀","钉头磷磷，多于在庾之粟粒","六国之人","而望幸焉"],a:1,d:["宾语前置（自哀=哀自己），与题干不同","「多于在庾之粟粒」为状语后置，与题干同型","一般陈述句","一般陈述句"]},
+{t:"「戍卒叫，函谷举，楚人一炬，可怜焦土」的正确译文是（　）",o:["戍边的士卒呐喊起义，函谷关被攻占，楚人项羽一把火，可惜（阿房宫）化为焦土","戍卒呼叫，函谷被举起","楚人一把火炬，可怜变成焦土","士兵们喊叫，函谷关举兵"],a:0,d:["译文准确：戍卒=陈涉等，楚人=项羽，可怜=可惜","「举」误为「举起」，应为「被攻占」","漏译「戍卒叫」「函谷举」","「一炬」误为「举兵」"]},
+{t:"「秦人不暇自哀，而后人哀之」的正确译文是（　）",o:["秦朝统治者来不及哀叹自己，而后人哀叹他们","秦人没有时间自我悲哀","秦人不哀叹自己，后人哀叹","秦国人没空悲哀，后人替他们悲哀"],a:0,d:["译文准确：暇=空闲，哀=哀叹","漏译「而后人哀之」","「哀之」的「之」指秦人，未译出","「哀之」误为「替他们悲哀」"]},
+{t:"「灭六国者六国也，非秦也」的正确译文是（　）",o:["灭亡六国的是六国自己，不是秦国","灭六国的人是六国，不是秦","秦国灭了六国","六国灭亡于秦"],a:0,d:["判断句（……者，……也），译文准确","「六国」前漏「自己」强调义","与原文意思相反","把「非秦也」误为「亡于秦」"]},
+{t:"下列对《阿房宫赋》理解不正确的一项是（　）",o:["借古讽今，警告唐统治者","揭露秦统治者穷奢极欲","作者杜牧，唐代诗人","文章认为秦亡是因为六国不团结"],a:3,d:["借秦讽唐，理解正确","揭露穷奢极欲，理解正确","杜牧为唐代诗人，说法正确","秦亡是因为「不爱其人」（不爱护百姓），非六国不团结"]},
+{t:"下列对文章写法分析正确的一项是（　）",o:["大量运用比喻、夸张铺陈阿房宫之盛","全文以记叙为主","没有议论","主要写秦始皇的功绩"],a:0,d:["前段用比喻夸张铺陈建筑之盛，分析正确","后段转入议论，非以记叙为主","后段有大量议论","文章主旨是讽喻，非写功绩"]},
+{t:"下列有关《阿房宫赋》的说法不正确的一项是（　）",o:["「赋」是介于诗和散文之间的文体","杜牧，字牧之，号樊川居士","阿房宫建于唐太宗时期","「廊腰缦回，檐牙高啄」写阿房宫建筑之奇巧"],a:2,d:["「赋」体特点说法正确","杜牧字号说法正确","阿房宫始建于秦始皇时期，非唐太宗","该句写建筑之奇巧，说法正确"]}
+],
+"《岳阳楼记》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["谪守巴陵郡——守：做……太守","越明年——越：过了","政通人和——通：通达、顺利","增其旧制——制：制度"],a:3,d:["守=名词作动词（做……太守），释义正确","越=过了，释义正确","通=通达、顺利，释义正确","制=规模，不是「制度」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["属予作文以记之——属：通「嘱」，嘱咐","予观夫巴陵胜状——胜：胜利","横无际涯——涯：天涯","朝晖夕阴——晖：昏黄"],a:0,d:["属通「嘱」，嘱咐，解释正确","胜=美好，不是「胜利」","涯=边际，不是「天涯」","晖=日光，不是「昏黄」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["此则岳阳楼之大观也——观：观看","去国怀乡——去：离开","忧谗畏讥——谗：说坏话","薄暮冥冥——薄：迫近"],a:0,d:["观=景象（大观=雄伟景象），不是「观看」","去=离开，释义正确","谗=说坏话，释义正确","薄=迫近，释义正确"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["春和景明——景：日光","波澜不惊——惊：起、动","宠辱偕忘——偕：一起","把酒临风——把：把玩"],a:3,d:["景=日光，释义正确","惊=起、动（湖面平静），释义正确","偕=一起，释义正确","把=持、拿，不是「把玩」"]},
+{t:"下列句中「之」字用法与其他三项不同的一项是（　）",o:["属予作文以记之","前人之述备矣","览物之情","予尝求古仁人之心"],a:0,d:["之=代词（代重修岳阳楼这件事），与其他三项不同","之=助词「的」","之=助词「的」","之=助词「的」"]},
+{t:"下列句中「以」字表目的的一项是（　）",o:["属予作文以记之","不以物喜","不以己悲","多会于此"],a:0,d:["以=来（表目的），符合题意","以=因为（介词）","以=因为（介词）","本句无「以」字"]},
+{t:"下列句中「则」字用法与其他三项不同的一项是（　）",o:["此则岳阳楼之大观也","居庙堂之高则忧其民","处江湖之远则忧其君","然则何时而乐耶"],a:0,d:["则=副词（就是），表判断，与其他三项不同","则=连词（就）","则=连词（就）","则=连词（那么，与「然」构成「然则」）"]},
+{t:"下列句中含通假字的一项是（　）",o:["政通人和","百废具兴","忧谗畏讥","沙鸥翔集"],a:1,d:["无通假字","具=俱（全、都），含通假字","无通假字","无通假字"]},
+{t:"下列句中加点词属于古今异义的一项是（　）",o:["沙鸥翔集——集","岸芷汀兰——芷","皓月千里——皓","浮光跃金——跃"],a:0,d:["集=栖止（古义），今指集合，属古今异义","芷=白芷（香草），古今同义","皓=洁白，古今同义","跃=跳跃，古今同义"]},
+{t:"下列句中加点词属于名词作动词的一项是（　）",o:["先天下之忧而忧——先","谪守巴陵郡——守","忧谗畏讥——谗","锦鳞游泳——鳞"],a:1,d:["先=名词作动词（在……之前）","守=名词作动词（做……太守），符合题意","谗=名词（谗言）","鳞=名词（鱼）"]},
+{t:"下列句中加点词属于名词作状语的一项是（　）",o:["日星隐曜——日","山岳潜形——岳","锦鳞游泳——鳞","北通巫峡，南极潇湘——北、南"],a:3,d:["日=名词作主语（太阳），非状语","岳=名词作主语（山岳），非状语","鳞=名词（鱼），非状语","北/南=名词作状语（向北、向南），符合题意"]},
+{t:"下列句中加点词与「先天下之忧而忧」中「先」用法相同的一项是（　）",o:["后天下之乐而乐——后","太守归而宾客从也——归","先帝创业未半——先","先行者——先"],a:0,d:["后=名词作动词（在……之后），与「先」同类","归=一般动词（回去）","先=已故的（形容词），不同类","先=在先的（形容词），不同类"]},
+{t:"下列句子属于判断句的一项是（　）",o:["此则岳阳楼之大观也","刻唐贤今人诗赋于其上","吾谁与归","属予作文以记之"],a:0,d:["「……也」表判断：这就是岳阳楼的雄伟景象","状语后置句","宾语前置句（与谁归）","省略句（省略宾语）"]},
+{t:"下列句子属于状语后置的一项是（　）",o:["刻唐贤今人诗赋于其上","此则岳阳楼之大观也","吾谁与归","微斯人，吾谁与归"],a:0,d:["「于其上」后置（于其上刻诗赋），符合题意","判断句","宾语前置句","宾语前置句"]},
+{t:"「先天下之忧而忧，后天下之乐而乐」的正确译文是（　）",o:["在天下人忧愁之前先忧愁，在天下人快乐之后才快乐","先天下忧愁，后天下快乐","天下先忧后乐","把天下忧放在前面"],a:0,d:["译文准确：先/后=名词作动词（在……之前/之后）","漏译「之」（天下人的），且语序生硬","把「先/后」误作状语「先忧后乐」","「之」与「乐」未译出"]},
+{t:"「不以物喜，不以己悲」的正确译文是（　）",o:["不因外物的好坏而高兴，不因自己的得失而悲伤","不因为东西高兴，不因为自己悲伤","不拿东西高兴","不因物喜不因己悲"],a:0,d:["译文准确：以=因为，物=外物，己=自己","「物」误为「东西」，译得过窄","「以」误为「拿」","未翻译，只是照抄原文"]},
+{t:"「予尝求古仁人之心，或异二者之为」的正确译文是（　）",o:["我曾经探求古代品德高尚的人的心思，或许不同于以上两种人的表现","我常常寻求古人的仁心","有人不同于这两种人","我曾经追求仁人的心，有的不同"],a:0,d:["译文准确：尝=曾经，或=或许，二者=悲喜两种人","「尝」误为「常常」，「仁人」漏「古代品德高尚」","「予尝求」未译出","「或」误为「有的」"]},
+{t:"下列对《岳阳楼记》理解不正确的一项是（　）",o:["作者范仲淹，北宋政治家、文学家","「先忧后乐」体现了作者的政治抱负","文章写「迁客骚人」的览物之情是为了对比衬托古仁人","文章主要描写岳阳楼的建筑精美"],a:3,d:["范仲淹信息正确","「先忧后乐」是政治抱负，理解正确","以悲喜之情反衬古仁人，理解正确","文章重在写洞庭湖阴晴之景并抒发胸怀，非写建筑"]},
+{t:"下列对文章内容分析正确的一项是（　）",o:["第二段总写洞庭湖的「大观」","阴晴两种景象都表现了作者积极乐观","「不以物喜，不以己悲」写的是迁客骚人的情怀","文章结尾点明写作缘由"],a:0,d:["「予观夫巴陵胜状」总写大观，分析正确","阴景引发悲情，非积极乐观","「不以物喜」是古仁人的胸怀，非迁客骚人","写作缘由在开头（属予作文以记之）"]},
+{t:"下列说法不正确的一项是（　）",o:["《岳阳楼记》选自《范文正公集》","滕子京谪守巴陵郡，「谪」指贬官","「记」是一种记叙文体","范仲淹是南宋人"],a:3,d:["选文出处正确","谪=贬官，说法正确","「记」为记叙文体，说法正确","范仲淹是北宋人，非南宋"]}
+],
+"《赤壁赋》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["举酒属客——属：通「嘱」，劝酒","纵一苇之所如——如：像","凌万顷之茫然——凌：越过","浩浩乎如冯虚御风——冯：通「凭」，乘"],a:1,d:["属通「嘱」，劝酒，释义正确","如=往、到，不是「像」","凌=越过，释义正确","冯通「凭」，乘，释义正确"]},
+{t:"下列加点词解释正确的一项是（　）",o:["舞幽壑之潜蛟——舞：跳舞","泣孤舟之嫠妇——泣：哭泣","正襟危坐——危：端正","酾酒临江——酾：洒"],a:2,d:["舞=使动（使……起舞），不是「跳舞」","泣=使动（使……哭泣），不是「哭泣」","危=端正，解释正确","酾=斟酒，不是「洒」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["苏子愀然——愀然：容色改变的样子","正襟危坐——危：端正","哀吾生之须臾——须臾：片刻","则天地曾不能以一瞬——曾：曾经"],a:3,d:["愀然=容色改变的样子，释义正确","危=端正，释义正确","须臾=片刻，释义正确","曾=竟、简直，不是「曾经」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["苟非吾之所有——苟：如果","虽一毫而莫取——虽：虽然","正襟危坐——危：危险","杯盘狼籍——狼籍：像狼一样"],a:0,d:["苟=如果，解释正确","虽=即使，不是「虽然」","危=端正，不是「危险」","狼籍=杂乱的样子，不是「像狼一样」"]},
+{t:"下列句中「之」字用法与其他三项不同的一项是（　）",o:["哀吾生之须臾","苟非吾之所有","耳得之而为声","不知东方之既白"],a:2,d:["之=助词，取消句子独立性","之=助词，取消句子独立性","之=代词（代清风明月），与其他三项不同","之=助词，取消句子独立性"]},
+{t:"下列句中「而」字用法与其他三项不同的一项是（　）",o:["固一世之雄也，而今安在哉","耳得之而为声","目遇之而成色","扣舷而歌之"],a:0,d:["而=表转折（却），与其他三项不同","而=表承接","而=表承接","而=表修饰（地）"]},
+{t:"下列句中「于」字用法与「游于赤壁之下」中「于」不同的一项是（　）",o:["徘徊于斗牛之间","渔樵于江渚之上","此非孟德之困于周郎者乎","寄蜉蝣于天地"],a:2,d:["于=介词（在），与题干相同","于=介词（在），与题干相同","于=表被动（被），与题干不同","于=介词（在），与题干相同"]},
+{t:"下列句中不含通假字的一项是（　）",o:["举酒属客","冯虚御风","杯盘狼籍","舞幽壑之潜蛟"],a:3,d:["属=嘱（通假）","冯=凭（通假）","籍=藉（通假）","无通假字，符合题意"]},
+{t:"下列句中加点词不属于古今异义的一项是（　）",o:["望美人兮天一方——美人","白露横江——白露","凌万顷之茫然——茫然","举匏樽以相属——匏樽"],a:3,d:["美人=所思慕的人（古义），属古今异义","白露=白茫茫的水汽（古义），属古今异义","茫然=旷远的样子（古义），属古今异义","匏樽=酒器，古今同义"]},
+{t:"下列句中加点词属于名词作状语的一项是（　）",o:["西望夏口，东望武昌——西、东","下江陵——下","顺流而东也——东","侣鱼虾而友麋鹿——侣、友"],a:0,d:["西/东=名词作状语（向西、向东），符合题意","下=名词作动词（攻占）","东=名词作动词（向东进军）","侣/友=意动（以……为伴侣/朋友）"]},
+{t:"下列句中加点词属于意动用法的一项是（　）",o:["侣鱼虾而友麋鹿——侣、友","舞幽壑之潜蛟——舞","泣孤舟之嫠妇——泣","正襟危坐——正"],a:0,d:["侣/友=以……为伴侣/朋友，意动用法","舞=使动（使……起舞）","泣=使动（使……哭泣）","正=形容词作动词（整理）"]},
+{t:"下列句中加点词活用类型与「舞幽壑之潜蛟」中「舞」相同的一项是（　）",o:["泣孤舟之嫠妇——泣","下江陵——下","顺流而东也——东","歌窈窕之章——歌"],a:0,d:["泣=使动（使……哭泣），与「舞」同类","下=名词作动词（攻占）","东=名词作动词（向东进军）","歌=名词作动词（歌唱）"]},
+{t:"下列句式与「而今安在哉」相同的一项是（　）",o:["此非孟德之困于周郎者乎","何为其然也","月出于东山之上","是造物者之无尽藏也"],a:1,d:["被动句（困于周郎），与题干不同","何为=为何，宾语前置，与题干「安在」同类","状语后置（于东山之上出）","判断句（是……也）"]},
+{t:"下列句子属于被动句的一项是（　）",o:["此非孟德之困于周郎者乎","而今安在哉","苏子与客泛舟游于赤壁之下","是造物者之无尽藏也"],a:0,d:["「困于周郎」中「于」表被动","宾语前置句（安在）","状语后置句","判断句"]},
+{t:"「寄蜉蝣于天地，渺沧海之一粟」的正确译文是（　）",o:["像蜉蝣一样寄身于天地之间，渺小得像大海中的一粒粟米","把蜉蝣寄在天地，沧海一粟","蜉蝣寄天地，沧海之粟","寄蜉蝣在天地，渺小的沧海"],a:0,d:["译文准确：蜉蝣喻人生短暂，粟=小米","「蜉蝣」未作比喻译出","未译出「渺」的比喻义","语序混乱，「沧海之一粟」译错"]},
+{t:"「苟非吾之所有，虽一毫而莫取」的正确译文是（　）",o:["如果不是我所有的，即使一丝一毫也不拿取","如果不是我的，虽然一毫也不取","如果有我的东西，虽然一毫也要取","不是我的东西，一毫也不取"],a:0,d:["译文准确：苟=如果，虽=即使","「虽」误为「虽然」，应为「即使」","「非」误为「有」，语义相反","漏译「苟」（如果），句意不完整"]},
+{t:"「取之无禁，用之不竭」的正确译文是（　）",o:["取用它们没有谁禁止，使用它们不会枯竭","取得它们无禁止，用不完","无限制地取用","拿取没有禁令，用之不竭"],a:0,d:["译文准确：指清风明月取之不尽","「无禁」误为「无禁止」，过于生硬","漏译「之」（它们）","「用之不竭」未翻译"]},
+{t:"下列对《赤壁赋》理解不正确的一项是（　）",o:["作者苏轼，北宋文学家","文章通过主客问答，抒发旷达乐观情怀","「赤壁」是三国赤壁之战的古战场","文章写于作者被贬黄州期间"],a:2,d:["苏轼信息正确","主客问答形式理解正确","文中赤壁是黄州赤鼻矶，非赤壁之战古战场","写于被贬黄州期间，说法正确"]},
+{t:"下列对文中「客」悲情来源分析正确的一项是（　）",o:["感慨人生短暂、功业难成、自然永恒","因怀念故乡而悲","因考试失利而悲","因天气恶劣而悲"],a:0,d:["客悲：英雄安在（功业难成）、生命须臾、挟飞仙不可得，分析正确","文中无思乡之悲","文中无考试内容","文中无天气之悲"]},
+{t:"下列说法不正确的一项是（　）",o:["「赋」讲究对仗和用典","苏轼号东坡居士","《赤壁赋》是苏轼被贬黄州时所作","苏轼与父苏洵、弟苏辙并称「三苏」，是南宋人"],a:3,d:["「赋」体特点说法正确","东坡居士是苏轼之号","作于黄州任上，说法正确","苏轼是北宋人，非南宋"]}
+],
+"《烛之武退秦师》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["以其无礼于晋——以：因为","且贰于楚也——贰：从属二主","晋军函陵——军：驻军","秦军氾南——军：军队"],a:3,d:["以=因为，释义正确","贰=从属二主，释义正确","军=名词作动词（驻军），释义正确","军=驻军（名词作动词），不是「军队」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["若使烛之武见秦君——若：如果","师必退——师：老师","辞曰——辞：告辞","臣之壮也，犹不如人——犹：还是"],a:0,d:["若=如果，解释正确","师=军队，不是「老师」","辞=推辞，不是「告辞」","犹=尚且，不是「还是」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["许之——许：答应","夜缒而出——缒：用绳子拴着从城墙上往下送","既东封郑——封：封赏","若不阙秦——阙：侵损、削减"],a:2,d:["许=答应，释义正确","缒=用绳子拴着吊下去，释义正确","封=疆界（名词作动词，使……成为疆界），不是「封赏」","阙=侵损、削减，释义正确"]},
+{t:"下列加点词解释正确的一项是（　）",o:["越国以鄙远——鄙：把……当作边邑","行李之往来——行李：行李","共其乏困——共：共同","朝济而夕设版焉——济：救济"],a:0,d:["鄙=名词作动词（把……当作边邑），解释正确","行李=外交使者，不是「行李」","共通「供」（供给），不是「共同」","济=渡河，不是「救济」"]},
+{t:"下列句中「之」字用法与其他三项不同的一项是（　）",o:["臣之壮也","是寡人之过也","邻之厚，君之薄也","行李之往来"],a:1,d:["之=助词，取消句子独立性","之=助词「的」，与其他三项不同","之=助词，取消句子独立性","之=助词，取消句子独立性"]},
+{t:"下列句中「而」字表转折的一项是（　）",o:["夜缒而出","因人之力而敝之","朝济而夕设版焉","吾其还也"],a:1,d:["而=表修饰（地）","而=表转折（却），符合题意","而=表承接","本句无「而」字"]},
+{t:"下列句中「其」字用法与其他三项不同的一项是（　）",o:["以其无礼于晋","君知其难也","吾其还也","失其所与"],a:2,d:["其=代词（代郑国）","其=代词（这件事）","其=表商量语气（还是），与其他三项不同","其=代词（自己/他）"]},
+{t:"下列句中不含通假字的一项是（　）",o:["共其乏困","秦伯说","失其所与，不知","郑既知亡矣"],a:3,d:["共=供（通假）","说=悦（通假）","知=智（通假）","无通假字，符合题意"]},
+{t:"下列句中加点词不属于古今异义的一项是（　）",o:["行李之往来——行李","微夫人之力不及此——夫人","若舍郑以为东道主——东道主","臣之壮也，犹不如人——不如"],a:3,d:["行李=外交使者（古义），属古今异义","夫人=那个人（古义），属古今异义","东道主=东方道路上的主人（古义），属古今异义","不如=比不上，古今同义"]},
+{t:"下列句中加点词不属于名词作状语的一项是（　）",o:["夜缒而出——夜","朝济而夕设版焉——朝、夕","既东封郑——东","晋军函陵——军"],a:3,d:["夜=名词作状语（在夜里）","朝/夕=名词作状语（在早上/傍晚）","东=名词作状语（向东）","军=名词作动词（驻军），不属于名词作状语"]},
+{t:"下列句中加点词不属于使动用法的一项是（　）",o:["若亡郑而有益于君——亡","若不阙秦——阙","阙秦以利晋——利","越国以鄙远——鄙"],a:3,d:["亡=使……灭亡（使动）","阙=使……削减（使动）","利=使……获利（使动）","鄙=名词作动词（把……当作边邑），不属于使动"]},
+{t:"下列句中加点词活用类型与「既东封郑」中「东」相同的一项是（　）",o:["夜缒而出——夜","晋军函陵——军","共其乏困——乏困","邻之厚，君之薄也——厚"],a:0,d:["夜=名词作状语（在夜里），与「东」同类","军=名词作动词（驻军）","乏困=形容词作名词（缺少的物资）","厚=形容词作名词（雄厚的实力）"]},
+{t:"下列句子属于宾语前置的一项是（　）",o:["夫晋，何厌之有","是寡人之过也","佚之狐言于郑伯曰","若舍郑以为东道主"],a:0,d:["何厌之有=有什么满足的呢，宾语前置","判断句（……也）","状语后置（言于郑伯）","省略句（省略「之」）"]},
+{t:"下列句式与「佚之狐言于郑伯曰」相同的一项是（　）",o:["若亡郑而有益于君","是寡人之过也","何厌之有","晋军函陵"],a:0,d:["「有益于君」为状语后置，与题干同型","判断句","宾语前置","省略句（晋军（于）函陵）"]},
+{t:"「越国以鄙远，君知其难也」的正确译文是（　）",o:["越过别国把远地当作边邑，您知道这是困难的","越过国境去鄙视远方","越国以偏远为边境","越国灭掉远方的国家"],a:0,d:["译文准确：鄙=把……当作边邑，远=远地（郑国）","「鄙远」误为「鄙视远方」","「越国以鄙远」结构理解错误","「越国」误为「越国（国名）」"]},
+{t:"「若舍郑以为东道主，行李之往来，共其乏困」的正确译文是（　）",o:["如果放弃攻打郑国，把它作为东方道路上的主人，外交使者往来，（郑国）供给他们缺少的物资","如果舍弃郑国作为东道主","郑国当东道主，行李往来","如果不打郑国，郑国可以当旅馆"],a:0,d:["译文准确：东道主=东方道路上的主人，行李=使者，共=供","漏译「行李之往来，共其乏困」","漏译「若舍郑」的假设义","「行李」误为「行李（物品）」，「东道主」误为「旅馆」"]},
+{t:"「因人之力而敝之，不仁」的正确译文是（　）",o:["依靠别人的力量，却反过来损害他，这是不仁义的","因为别人的力量而疲惫，不仁","趁机打别人，不仁","依靠别人力气伤害自己"],a:0,d:["译文准确：因=依靠，敝=损害","「因」误为「因为」，「敝之」误为「疲惫」","「因人之力」未译出","「敝之」误为「伤害自己」"]},
+{t:"下列对《烛之武退秦师》理解不正确的一项是（　）",o:["烛之武夜缒出城，说服秦伯退兵","烛之武指出「亡郑利晋阙秦」，从秦国的利益角度游说","秦伯退兵并派人戍守郑国","晋文公坚持攻打郑国"],a:3,d:["夜缒出城说服秦伯，理解正确","从秦利益游说，理解正确","秦伯派杞子等戍郑，理解正确","晋文公也退兵了（「吾其还也」）"]},
+{t:"下列对烛之武游说艺术分析不正确的一项是（　）",o:["欲扬先抑，先示弱","站在秦国的立场分析利弊","只讲道理，不结合事实","语气委婉，层层深入"],a:2,d:["以退为进先示弱，分析正确","从秦立场分析，分析正确","烛之武结合「邻之厚，君之薄」「朝济而夕设版」等事实分析利害","层层深入，分析正确"]},
+{t:"下列说法不正确的一项是（　）",o:["《烛之武退秦师》选自《左传》","《左传》相传为左丘明所作","文中「晋侯、秦伯」中的「侯」「伯」是爵位","《左传》是国别体史书"],a:3,d:["出自《左传·僖公三十年》，说法正确","左丘明作，说法正确","侯/伯为爵位，说法正确","《左传》是编年体，不是国别体"]}
+],
+"《鸿门宴》":[
+{t:"下列加点词解释不正确的一项是（　）",o:["沛公军霸上——军：驻军","素善留侯张良——善：与……交好","臣为韩王送沛公——为：替","秋毫不敢有所近——近：亲近"],a:3,d:["军=名词作动词（驻军），释义正确","善=与……交好（形容词作动词），释义正确","为=替，释义正确","近=接近、接触，不是「亲近」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["旦日飨士卒——飨：犒劳","距关，毋内诸侯——距：距离","秦地可尽王也——王：国王","君安与项伯有故——故：所以"],a:0,d:["飨=犒劳，解释正确","距通「拒」（把守），不是「距离」","王=名词作动词（称王），不是「国王」","故=旧交情，不是「所以」"]},
+{t:"下列加点词解释不正确的一项是（　）",o:["张良出，要项伯——要：通「邀」，邀请","籍吏民，封府库——籍：登记","令将军与臣有郤——郤：通「隙」，嫌怨","沛公起如厕——如：如果"],a:3,d:["要通「邀」（邀请），释义正确","籍=名词作动词（登记），释义正确","郤通「隙」（嫌怨），释义正确","如=往、到，不是「如果」"]},
+{t:"下列加点词解释正确的一项是（　）",o:["范增数目项王——目：使眼色","若入前为寿——若：如果","刑人如恐不胜——胜：胜利","卫士仆地——仆：仆人"],a:0,d:["目=名词作动词（使眼色），解释正确","若=你，不是「如果」","胜=尽，不是「胜利」","仆=倒下，不是「仆人」"]},
+{t:"下列句中「之」字用法与其他三项不同的一项是（　）",o:["备他盗之出入与非常也","项伯乃夜驰之沛公军","今者有小人之言","愿伯具言臣之不敢倍德也"],a:1,d:["之=助词，取消句子独立性","之=动词（到、去），与其他三项不同","之=助词「的」","之=助词，取消句子独立性"]},
+{t:"下列句中「为」字表被动的一项是（　）",o:["为击破沛公军","若属皆且为所虏","客何为者","约为婚姻"],a:1,d:["为=介词（替）","为……所=表被动（被俘虏），符合题意","为=动词（做）","为=动词（结为）"]},
+{t:"下列句中「且」字用法与其他三项不同的一项是（　）",o:["若属皆且为所虏","臣死且不避","且为之奈何","项伯杀人，臣活之"],a:1,d:["且=副词（将要）","且=尚且，与其他三项不同","且=连词（那么、将）","本句无「且」字"]},
+{t:"下列句中不含通假字的一项是（　）",o:["距关，毋内诸侯","张良出，要项伯","愿伯具言臣之不敢倍德也","沛公奉卮酒为寿"],a:3,d:["距=拒、内=纳（通假）","要=邀（通假）","倍=背（通假）","无通假字，符合题意"]},
+{t:"下列句中加点词不属于古今异义的一项是（　）",o:["约为婚姻——婚姻","备他盗之出入与非常也——非常","而听细说——细说","项伯亦拔剑起舞——起舞"],a:3,d:["婚姻=儿女亲家（古义），属古今异义","非常=意外的变故（古义），属古今异义","细说=小人的谗言（古义），属古今异义","起舞=起身舞剑，古今同义"]},
+{t:"下列句中加点词不属于名词作动词的一项是（　）",o:["沛公军霸上——军","籍吏民——籍","范增数目项王——目","项伯杀人，臣活之——活"],a:3,d:["军=名词作动词（驻军）","籍=名词作动词（登记）","目=名词作动词（使眼色）","活=使动（使……活），不属于名词作动词"]},
+{t:"下列句中加点词不属于使动用法的一项是（　）",o:["项伯杀人，臣活之——活","沛公旦日从百余骑——从","交戟之卫士欲止不内——止","素善留侯张良——善"],a:3,d:["活=使动（使……活）","从=使动（使……跟从）","止=使动（使……停止）","善=形容词作动词（与……交好），不属于使动"]},
+{t:"下列句中加点词活用类型与「常以身翼蔽沛公」中「翼」相同的一项是（　）",o:["头发上指——上","沛公军霸上——军","刑人如恐不胜——刑","范增数目项王——目"],a:0,d:["上=名词作状语（向上），与「翼」（像鸟翅膀一样）同类","军=名词作动词（驻军）","刑=名词作动词（用刑罚）","目=名词作动词（使眼色）"]},
+{t:"下列句式与「沛公安在」相同的一项是（　）",o:["大王来何操","此天子气也","得复见将军于此","若属皆且为所虏"],a:0,d:["何操=操何（宾语前置），与题干「安在」同类","判断句","状语后置（于此见将军）","被动句（为所虏）"]},
+{t:"下列句子属于被动句的一项是（　）",o:["若属皆且为所虏","沛公安在","此天子气也","具告以事"],a:0,d:["为……所=表被动（被俘虏），符合题意","宾语前置句","判断句","省略+状语后置（以事具告）"]},
+{t:"「沛公旦日从百余骑来见项王」的正确译文是（　）",o:["沛公第二天带着一百多人马来拜见项王","沛公早晨跟从一百多骑兵","沛公第二天跟从百余人","沛公次日率领一百多骑兵跟随"],a:0,d:["译文准确：旦日=第二天，从=使……跟从（带领）","「旦日」误为「早晨」，「从」误为「跟从」","「从」误为「跟从」","「从百余骑」误为「跟随」，主客颠倒"]},
+{t:"「此沛公左司马曹无伤言之」的正确译文是（　）",o:["这是沛公的左司马曹无伤说的","沛公的左司马曹无伤告诉我的","这个人说","沛公让曹无伤说"],a:0,d:["译文准确：言之=说了这话","「言之」误为「告诉我的」","漏译「沛公左司马曹无伤」","「沛公」与「曹无伤」关系译错"]},
+{t:"「故遣将守关者，备他盗之出入与非常也」的正确译文是（　）",o:["特意派遣将领把守函谷关，是为了防备其他盗贼进来和意外的变故","所以派将守关","故意派将守关的人","派将领守关，防备大盗"],a:0,d:["译文准确：故=特意，非常=意外的变故","「故」误为「所以」","「故」误为「故意」，「者」字结构未译","漏译「故」（特意）与「非常」的意外义"]},
+{t:"下列对《鸿门宴》理解不正确的一项是（　）",o:["刘邦先入关，项羽大怒，双方矛盾激化","项伯为报私恩夜告张良，张良告知刘邦","宴会上范增多次示意项羽杀刘邦，项羽犹豫不决","项羽果断下令杀了刘邦"],a:3,d:["刘邦先入关致项羽大怒，理解正确","项伯夜告张良，理解正确","范增举玦示意，项羽默然不应，理解正确","项羽最终放走刘邦，没有杀他"]},
+{t:"下列对人物形象分析不正确的一项是（　）",o:["项羽：刚愎自用、优柔寡断","刘邦：能屈能伸、善于用人","范增：老谋深算","项伯：大公无私、正直忠诚"],a:3,d:["项羽性格分析正确","刘邦性格分析正确","范增智谋分析正确","项伯因私废公（夜告张良、宴上掩护刘邦），并非大公无私"]},
+{t:"下列说法不正确的一项是（　）",o:["《鸿门宴》选自《史记·项羽本纪》","《史记》作者司马迁，西汉史学家","《史记》是我国第一部纪传体通史","刘邦建立东汉"],a:3,d:["选自《项羽本纪》，说法正确","司马迁为西汉史学家","纪传体通史，说法正确","刘邦建立的是西汉，东汉为刘秀所建"]}
+]
+};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function splitSent(t){
+  const parts=String(t).split(/([。！？!?])/);
+  const out=[];
+  for(let i=0;i<parts.length;i+=2){
+    let seg=parts[i];
+    if(i+1<parts.length) seg+=parts[i+1];
+    seg=seg.trim();
+    if(seg) out.push(seg);
+  }
+  return out;
+}
+function renderKwen(){
+  const lib=document.getElementById('kewenLib');
+  if(!lib) return;
+  const hl=SHICI.map(w=>w.zi);
+  const escAttr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let html='';
+  KWEN.forEach((k,idx)=>{
+    const nm=k.name.replace(/^《|》$/g,''), au=k.author.replace(/^·\s*/,'');
+    // 黄色 = 课内重点词（通假字/特殊虚词用法/易错字，见批注表）；蓝色 = 板块二实词中不在批注表的常规词
+    const keyMap={};
+    if(k.zhushi && k.zhushi.length){
+      k.zhushi.forEach(r=>{const z=r[0];(keyMap[z]=keyMap[z]||[]).push(r[2]);});
+    }
+    const keyZi=Object.keys(keyMap);
+    const blueMap={}; SHICI.forEach(w=>{ if(!(w.zi in keyMap)) blueMap[w.zi]=w.yi; });
+    const blueZi=hl.filter(z=>!(z in keyMap));
+    let allZi=keyZi.concat(blueZi);
+    allZi=allZi.sort((a,b)=>b.length-a.length); // 长词优先匹配，避免被单字拆开
+    const allRe=allZi.length?new RegExp('('+allZi.join('|')+')','g'):null;
+    html+='<details class="kw"'+(idx===0?' open':'')+'><summary><span class="kw-name">《'+esc(nm)+'》</span><span class="kw-author">· '+esc(au)+'</span><span class="kw-flag">点句看释义 · 蓝/黄字点开释义</span></summary><div class="kw-box">';
+    for(let pi=0;pi<k.orig.length;pi++){
+      const os=splitSent(k.orig[pi]), ts=splitSent(k.trans[pi]);
+      const n=Math.max(os.length,ts.length);
+      for(let si=0;si<n;si++){
+        let o=esc(os[si]||'');
+        if(allRe) o=o.replace(allRe, m=> keyMap[m]!==undefined
+          ? '<span class="kwkey" data-note="'+escAttr(m+'：'+keyMap[m].join('；'))+'">'+m+'</span>'
+          : '<span class="shici-hl" data-note="'+escAttr(m+'：'+(blueMap[m]||''))+'">'+m+'</span>');
+        const t=esc(ts[si]||'');
+        html+='<span class="sent" onclick="toggleSent(this)">'+o+'<span class="ar">▸</span></span>';
+        html+='<div class="ssent">'+t+'</div>';
+      }
+    }
+    if(k.zhushi&&k.zhushi.length){
+      html+='<div class="kw-words"><h4 class="kw-words-title">🔑 课内实词批注（《'+esc(nm)+'》· '+k.zhushi.length+' 例）</h4><table class="wtable"><thead><tr><th>实词</th><th>原句</th><th class="note">批注</th></tr></thead><tbody>';
+      k.zhushi.forEach(r=>{html+='<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="note">'+esc(r[2])+'</td></tr>';});
+      html+='</tbody></table></div>';
+    }
+    const tk=TIKU[k.name];
+    if(tk&&tk.length){
+      html+='<div class="tiku" data-name="'+escAttr(k.name)+'"><div class="tiku-title">📝 本篇自测 · '+tk.length+' 题（点击选项作答）</div>';
+      tk.forEach((q,qi)=>{
+        html+='<div class="tq"><div class="tq-qt"><span class="tq-no">'+(qi+1)+'.</span>'+esc(q.t)+'</div><div class="tq-opts">';
+        q.o.forEach((op,oi)=>{
+          html+='<button class="tq-opt" onclick="pickTq(this,'+qi+','+oi+','+q.a+')"><span class="tq-key">'+'ABCD'[oi]+'.</span>'+esc(op)+'</button><div class="tq-opt-ex"></div>';
+        });
+        html+='</div><div class="tq-note"></div></div>';
+      });
+      html+='<div class="tku-score"><span class="tku-st"></span><button class="tku-reset" onclick="resetTku(this)">🔄 重新答题</button></div></div>';
+    }
+    html+='</div></details>';
+  });
+  lib.innerHTML=html;
+}
+function pickTq(btn,qi,oi,ans){
+  const tq=btn.closest('.tq');
+  if(tq.dataset.done==='1') return;
+  tq.dataset.done='1';
+  const opts=tq.querySelectorAll('.tq-opt');
+  const name=tq.closest('.tiku').dataset.name;
+  const q=TIKU[name][qi];
+  opts.forEach((o,idx)=>{
+    o.disabled=true;
+    if(idx===ans) o.classList.add('right');
+    const ex=o.nextElementSibling;
+    if(ex&&ex.classList.contains('tq-opt-ex')){
+      ex.textContent=(idx===ans?'✓ 正确：':'✗ 错误：')+(q.d&&q.d[idx]?q.d[idx]:'');
+      ex.classList.add('show');
+      ex.classList.toggle('good',idx===ans);
+    }
+  });
+  if(oi!==ans) btn.classList.add('wrong');
+  const tku=tq.closest('.tiku');
+  const st=tku.querySelector('.tku-st');
+  let done=0,right=0;
+  tku.querySelectorAll('.tq').forEach(t=>{
+    if(t.dataset.done==='1'){
+      done++;
+      if(t.querySelector('.tq-opt.right')&&!t.querySelector('.tq-opt.wrong')) right++;
+    }
+  });
+  st.textContent='已答 '+done+'/'+tku.querySelectorAll('.tq').length+' · 正确 '+right+' 题';
+}
+function resetTku(btn){
+  const tku=btn.closest('.tiku');
+  tku.querySelectorAll('.tq').forEach(t=>{
+    t.dataset.done='';
+    t.querySelectorAll('.tq-opt').forEach(o=>{o.disabled=false;o.classList.remove('right','wrong');});
+    t.querySelectorAll('.tq-opt-ex').forEach(e=>{e.textContent='';e.classList.remove('show','good');});
+    const n=t.querySelector('.tq-note'); n.textContent=''; n.classList.remove('show');
+  });
+  tku.querySelector('.tku-st').textContent='';
+}
+function toggleSent(el){
+  const ss=el.nextElementSibling;
+  if(ss&&ss.classList.contains('ssent')){
+    const open=ss.classList.toggle('show');
+    el.classList.toggle('open',open);
+    const ar=el.querySelector('.ar');
+    if(ar) ar.textContent=open?'▾':'▸';
+  }
+}
+function toggleAllKwen(show){
+  document.querySelectorAll('#kewenLib .ssent').forEach(s=>{
+    s.classList.toggle('show',show);
+    const sent=s.previousElementSibling;
+    if(sent&&sent.classList.contains('sent')){
+      sent.classList.toggle('open',show);
+      const ar=sent.querySelector('.ar');
+      if(ar) ar.textContent=show?'▾':'▸';
+    }
+  });
+}
+
+/* ===================== 渲染 ===================== */
+function speak(t){ if(!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(t); u.lang='zh-CN'; u.rate=.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(u); }
+
+let shiciLayer=0;
+function renderShici(){
+  const g=document.getElementById('shiciGrid');
+  const f=(document.getElementById('shiciSearch').value||'').trim();
+  const list=SHICI.filter(w=>
+    (shiciLayer===0||w.layer===shiciLayer) &&
+    (!f || w.zi.includes(f) || w.yi.includes(f) || w.ex.join('').includes(f))
+  );
+  const lname={1:'基础必背',2:'进阶提升',3:'高级突破'};
+  g.innerHTML=list.map(w=>`
+    <div class="wcard">
+      <div class="zhead"><span class="zi">${w.zi}</span>
+        <span class="lyr l${w.layer}">${lname[w.layer]}</span></div>
+      <div class="yi"><span class="tag">核心义</span>${w.yi}</div>
+      <div class="ex">
+        ${w.ex.map(e=>{const p=e.split('——');return `<div class="wen">${p[0]}</div>${p[1]?'<div class="no">此处义：'+p[1]+'</div>':''}`;}).join('')}
+        <button class="speak" onclick="speak('${w.ex[0].split('——')[0].replace(/'/g,"\\'")}')">🔊 朗读</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('shiciCnt').textContent=`共 ${list.length} 个实字`;
+}
+
+let xuciCat="all";
+function xuciCatOf(t){ // func 标签 → 粗粒度词性（用于分类 chips）
+  if(/兼词/.test(t)) return '兼词';
+  if(/表判断/.test(t)||/呼应/.test(t)) return '其他';
+  if(/连词/.test(t)||/表并列|表承接|表转折|表修饰/.test(t)) return '连词';
+  if(/介词/.test(t)) return '介词';
+  if(/助词|语气词/.test(t)||/所字/.test(t)||/提顿/.test(t)) return '助词';
+  if(/副词/.test(t)) return '副词';
+  if(/代词/.test(t)) return '代词';
+  if(/动词/.test(t)) return '动词';
+  return '其他';
+}
+function renderXuci(){
+  const wrap=document.getElementById('xuciWrap');
+  const f=(document.getElementById('xuciSearch').value||'').trim().toLowerCase();
+  const list=XUCI.filter(w=>{
+    if(f && !w.zi.includes(f)) return false;
+    if(xuciCat!=="all" && !w.func.some(fn=>xuciCatOf(fn[0])===xuciCat)) return false;
+    return true;
+  });
+  wrap.innerHTML=list.map(w=>`
+    <div class="wcard" style="margin-bottom:14px">
+      <div class="zi">${w.zi}</div>
+      ${w.func.map(fn=>`<div class="yi"><span class="tag">${fn[0]}</span>${fn[1]}</div>`).join('')}
+      <div class="ex">
+        ${w.ex.map(e=>`<div class="wen">${e}</div>`).join('')}
+        <button class="speak" onclick="speak('${w.ex[0].replace(/'/g,"\\'")}')">🔊 朗读</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('xuciCnt').textContent=`共 ${list.length} 个虚词`;
+}
+
+function toggleHyqdRow(el){el.classList.toggle('open');}
+let hyqdCat="all";
+function renderHuoyongList(){
+  const g=document.getElementById('hyqdGrid');
+  const f=(document.getElementById('hyqdSearch').value||'').trim().toLowerCase();
+  const list=HUOYONG_LIST.filter(h=>{
+    if(hyqdCat!=="all" && h.cat!==hyqdCat) return false;
+    if(!f) return true;
+    const hay=(h.cat+h.type+h.def+h.trans+(h.judge||'')+(h.note||'')+h.ex.map(e=>e.zi+e.wen+e.yi+(e.tr||'')).join('')).toLowerCase();
+    return hay.includes(f);
+  });
+  g.innerHTML=list.map(h=>{
+    if(h.cat==="易混区分"){
+      return '<div class="hyqd hyqd-special"><div class="hyqd-head"><span class="badge cat">⚖️ 易混区分</span><span class="hyqd-type">'+esc(h.type)+'</span></div><div class="hyqd-note">'+esc(h.note)+'</div></div>';
+    }
+    return '<div class="hyqd"><div class="hyqd-head"><span class="badge cat">'+esc(h.cat)+'</span><span class="hyqd-type">'+esc(h.type)+'</span></div>'
+      +'<div class="hyqd-def"><b>定义</b>　'+esc(h.def)+'</div>'
+      +'<div class="hyqd-trans"><b>翻译</b>　'+esc(h.trans)+'</div>'
+      +(h.judge?'<div class="hyqd-judge"><b>🔍 判断</b>　'+esc(h.judge)+'</div>':'')
+      +'<div class="hyqd-ex">'+h.ex.map(e=>'<div class="hyqd-row" onclick="toggleHyqdRow(this)"><span class="hx">'+esc(e.zi)+'</span><span class="hw">'+esc(e.wen)+'</span><span class="hm">'+esc(e.yi)+'</span><span class="ht">'+(e.tr?('译文：'+esc(e.tr)):'')+'</span></div>').join('')+'</div></div>';
+  }).join('');
+  document.getElementById('hyqdCnt').textContent='共 '+list.length+' 类（总 '+HUOYONG_LIST.length+' 类）';
+}
+
+/* ===================== 古诗词背诵 ===================== */
+let gushiCat="all";
+function renderGushi(){
+  const g=document.getElementById('gushiGrid');
+  const f=(document.getElementById('gushiSearch').value||'').trim().toLowerCase();
+  const list=GUSHI_DATA.filter(s=>{
+    if(gushiCat!=="all" && s.cat!==gushiCat) return false;
+    if(!f) return true;
+    const hay=(s.title+s.author+s.dyn+s.cat+s.lines.map(l=>l.w+l.y).join('')).toLowerCase();
+    return hay.includes(f);
+  });
+  g.innerHTML=list.map(s=>{
+    return '<div class="gushi-card"><div class="gushi-head"><span class="gushi-title">'+esc(s.title)+'</span><span class="gushi-meta">'+esc(s.dyn)+' · '+esc(s.author)+' · '+esc(s.cat)+'</span></div>'
+      + s.lines.map(l=>'<div class="gushi-row" onclick="toggleGushiRow(this)"><span class="gw">'+esc(l.w)+'</span><span class="gy">'+esc(l.y)+'</span></div>').join('')
+      + '</div>';
+  }).join('');
+  document.getElementById('gushiCnt').textContent='共 '+list.length+' 首';
+}
+function toggleGushiRow(el){ el.classList.toggle('open'); }
+function toggleAllGushi(show){ document.querySelectorAll('#gushiGrid .gushi-row').forEach(r=>r.classList.toggle('open',show)); }
+function toggleGushiRecite(){
+  const sec=document.getElementById('gushi');
+  const on=sec.classList.toggle('recite');
+  document.getElementById('gushiReciteBtn').classList.toggle('active',on);
+}
+
+/* ===================== 交互 ===================== */
+document.getElementById('nav').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-tab]'); if(!b) return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById(b.dataset.tab).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+document.getElementById('shiciSearch').addEventListener('input',e=>renderShici());
+document.getElementById('shiciChips').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-layer]'); if(!b) return;
+  shiciLayer=+b.dataset.layer;
+  document.querySelectorAll('#shiciChips .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderShici();
+});
+document.getElementById('xuciSearch').addEventListener('input',()=>renderXuci());
+document.getElementById('xuciChips').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cat]'); if(!b) return;
+  xuciCat=b.dataset.cat;
+  document.querySelectorAll('#xuciChips .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderXuci();
+});
+document.getElementById('shiciSubTabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-sub]'); if(!b) return;
+  const sc=b.dataset.sub==='sc';
+  document.querySelectorAll('#shiciSubTabs .sub-tab').forEach(x=>x.classList.toggle('active',x===b));
+  document.getElementById('scBlock').style.display=sc?'':'none';
+  document.getElementById('xcBlock').style.display=sc?'none':'';
+});
+document.getElementById('hyqdSearch').addEventListener('input',e=>renderHuoyongList());
+document.getElementById('hyqdChips').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cat]'); if(!b) return;
+  hyqdCat=b.dataset.cat;
+  document.querySelectorAll('#hyqdChips .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderHuoyongList();
+});
+document.getElementById('gushiSearch').addEventListener('input',e=>renderGushi());
+document.getElementById('gushiChips').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-cat]'); if(!b) return;
+  gushiCat=b.dataset.cat;
+  document.querySelectorAll('#gushiChips .chip').forEach(c=>c.classList.toggle('active',c===b));
+  renderGushi();
+});
+
+// 主题
+const themeBtn=document.getElementById('themeBtn');
+function applyTheme(){
+  const t=localStorage.getItem('gkwx_theme')||'dark';
+  if(t==='light'){document.body.classList.add('light');themeBtn.textContent='☀️ 亮色';}
+  else{document.body.classList.remove('light');themeBtn.textContent='🌙 暗色';}
+}
+themeBtn.addEventListener('click',()=>{
+  const light=document.body.classList.toggle('light');
+  localStorage.setItem('gkwx_theme',light?'light':'dark');
+  themeBtn.textContent=light?'☀️ 亮色':'🌙 暗色';
+});
+
+// 初始化
+applyTheme();
+renderShici();
+renderXuci();
+renderKwen();
+renderHuoyongList();
+renderGushi();
+
+/* 重点字（黄色）释义气泡 */
+let kwTip=document.getElementById('kwTip');
+if(!kwTip){ kwTip=document.createElement('div'); kwTip.id='kwTip'; document.body.appendChild(kwTip); }
+function showKwTip(el){
+  if(!el) return;
+  const zi=el.textContent, note=el.getAttribute('data-note')||'';
+  kwTip.innerHTML='<b>'+esc(zi)+'</b><br>'+esc(note);
+  kwTip.classList.add('show');
+  const r=el.getBoundingClientRect();
+  let x=r.left+(r.width-kwTip.offsetWidth)/2;
+  let y=r.top-kwTip.offsetHeight-8;
+  if(y<8) y=r.bottom+8;
+  x=Math.max(8,Math.min(x, window.innerWidth-kwTip.offsetWidth-8));
+  kwTip.style.left=x+'px'; kwTip.style.top=y+'px';
+}
+function hideKwTip(){ if(kwTip) kwTip.classList.remove('show'); }
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-note]'); if(el) showKwTip(el);});
+document.addEventListener('mouseout',e=>{ if(e.target.closest('[data-note]')) hideKwTip(); });
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-note]');
+  if(el){ e.stopPropagation(); showKwTip(el); }
+}, true);
+document.addEventListener('click',e=>{ if(!e.target.closest('[data-note]')) hideKwTip(); });
+</script>
+</body>
+</html>
